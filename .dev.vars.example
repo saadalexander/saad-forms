@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local testing (npx wrangler dev). Never commit .dev.vars.
+ADMIN_PASSWORD=pick-a-long-password
+SESSION_SECRET=any-long-random-string
+RESEND_API_KEY=re_your_key

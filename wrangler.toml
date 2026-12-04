@@ -1,0 +1,26 @@
+name = "saad-forms"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Your own domain (optional). Uncomment once the domain is on Cloudflare.
+# routes = [{ pattern = "forms.yourdomain.com", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "DB"
+id = "REPLACE_ME"            # from: npx wrangler kv namespace create DB
+
+[[d1_databases]]
+binding = "RDB"
+database_name = "saad-forms"
+database_id = "REPLACE_ME"   # from: npx wrangler d1 create saad-forms
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+
+[vars]
+BRAND_NAME = "REPLACE_ME"                                   # shown on forms and emails, e.g. "Acme Coaching"
+TIMEZONE = "Australia/Melbourne"                            # used for dates in emails, CSV exports and "today" counts
+NOTIFY_TO = "REPLACE_ME"                                    # where new responses are emailed
+MAIL_FROM = "Forms <onboarding@resend.dev>"                 # change to forms@yourdomain.com once your domain is verified in Resend
+PUBLIC_ORIGIN = "REPLACE_ME"                                # e.g. https://forms.yourdomain.com or your workers.dev address

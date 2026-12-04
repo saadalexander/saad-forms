@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:type" content="website">
+__OG__
+__FONT_LINK__
+<style>
+:root{--bg:__BG__;--text:__TEXT__;--btn:__BTN__;--btnText:__BTNTEXT__;--answer:__ANSWER__;--font:__FONT__;--hfont:__HFONT__}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font),system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:color-mix(in srgb,var(--answer) 18%,transparent);z-index:5}
+.progress i{display:block;height:100%;width:0;background:var(--answer);transition:width .4s ease}
+.logo-wrap{position:fixed;top:16px;left:20px;display:flex;align-items:center;gap:10px;z-index:4}
+.logo{height:40px;width:auto;display:block}
+.brandmark-t{font-family:var(--hfont),sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+@media (max-width:639px){.logo-wrap{top:12px;left:14px}.logo{height:32px}.brandmark-t{font-size:11px}}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:72px 20px 96px;overflow-y:auto}
+.card{width:100%;max-width:720px;margin:auto;transition:opacity .16s ease-out,transform .16s ease-out}
+.card.out-up{opacity:0;transform:translateY(-14px)}
+.card.out-down{opacity:0;transform:translateY(14px)}
+.card.in{opacity:1;transform:none}
+.center{text-align:center}
+.q-head{display:flex;gap:10px;align-items:flex-start}
+.q-num{font-size:15px;line-height:34px;color:var(--answer);white-space:nowrap;display:flex;align-items:center;gap:4px;flex:none}
+.q-num svg{width:12px;height:12px}
+h1{font-size:clamp(22px,4vw,28px);line-height:1.3;font-weight:400}
+.welcome h1{font-size:clamp(26px,5vw,36px);font-weight:600;margin-bottom:14px}
+.req{color:var(--answer)}
+.desc{font-size:clamp(16px,2.6vw,19px);line-height:1.5;opacity:.72;margin-top:10px;white-space:normal}
+.welcome .desc{opacity:.85}
+/* rich descriptions: collapsible sections, lists, key facts */
+.desc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.desc ul,.desc ol{margin:8px 0;padding-left:22px}
+.desc li{margin:4px 0}
+.desc details{border:1px solid color-mix(in srgb,var(--text) 14%,transparent);border-radius:10px;margin:8px 0;background:color-mix(in srgb,var(--bg) 92%,var(--text))}
+.desc summary{cursor:pointer;padding:13px 16px;font-weight:600;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;line-height:1.3}
+.desc summary::-webkit-details-marker{display:none}
+.desc summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;opacity:.55;transition:transform .2s;flex:none}
+.desc details[open] summary::after{transform:rotate(45deg)}
+.desc details ul{margin:0;padding:0 16px 14px 34px;font-size:15px;line-height:1.55}
+.desc .lead{margin:0 0 14px}
+.desc .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.desc .fact{border-radius:10px;padding:11px 13px;background:color-mix(in srgb,var(--bg) 92%,var(--text))}
+.desc .fact b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;margin-bottom:3px}
+.desc .fact span{display:block;font-size:14.5px;line-height:1.4;color:var(--text)}
+.desc .fact.wide{grid-column:1/-1}
+.desc h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin:18px 0 6px;opacity:.75}
+.lsep{margin:0 8px;opacity:.6}
+.resume{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:50;background:#1c1c1e;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:all .3s;max-width:calc(100% - 32px)}
+.resume.on{opacity:1;transform:translate(-50%,0)}
+.resume button{border:0;background:none;color:#fff;opacity:.75;text-decoration:underline;font:inherit;cursor:pointer;white-space:nowrap;padding:0}
+/* one-page layout: every question on one scrolling page, follow-ups appear as answers are picked */
+body.onepage .stage{align-items:flex-start;padding-top:64px}
+.page{display:flex;flex-direction:column;gap:30px;padding-bottom:40px}
+.page .hero{margin:0 0 4px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#eee}
+.page .hero img{width:100%;height:100%;object-fit:cover;display:block}
+.page .ptitle{font-family:var(--hfont),sans-serif;font-weight:700;font-size:clamp(26px,5vw,38px);line-height:1.1;letter-spacing:-.01em}
+.pq[hidden]{display:none}
+.pvid .media{margin:0}
+.pvid.half{width:50%;min-width:min(100%,300px);margin:0 auto}
+.pq{animation:pqin .25s ease-out}
+@keyframes pqin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pq h2{font-size:clamp(19px,3.2vw,23px);line-height:1.3;font-weight:500}
+.pq .body{margin-top:14px}
+.pq textarea.line{min-height:96px;resize:vertical}
+.pq .err{display:none}
+.pq .err.on{display:flex}
+.page .pactions{display:flex;align-items:center;gap:14px}
+.pfx{display:flex;align-items:center;gap:10px}.pfx>span{font-size:26px;font-weight:600;color:var(--answer)}.pfx>.line{flex:1}
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+.label .sec{display:inline}
+@media (max-width:480px){.desc .facts{grid-template-columns:1fr}.desc summary{font-size:15px;padding:12px 14px}}
+.body{margin-top:28px}
+.indent{padding-left:0}
+@media (min-width:640px){.indent{padding-left:44px}}
+.media{margin:0 0 22px;text-align:center}
+.media img{max-width:100%;max-height:42vh;border-radius:8px;object-fit:contain}
+.media iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+input.line,textarea.line{width:100%;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--answer) 45%,transparent);color:var(--answer);font:inherit;font-size:clamp(20px,3.6vw,28px);padding:8px 0;outline:none;border-radius:0}
+input.line:focus,textarea.line:focus{border-bottom:2px solid var(--answer);padding-bottom:7px}
+textarea.line{resize:none;min-height:46px;line-height:1.35}
+input.line::placeholder,textarea.line::placeholder{color:var(--answer);opacity:.35}
+.grid2{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:640px){.grid2{grid-template-columns:1fr 1fr}.grid2 .full{grid-column:1/-1}}
+.sub-label{font-size:15px;opacity:.75;margin-bottom:2px;display:block}
+.opts{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:color-mix(in srgb,var(--answer) 9%,transparent);border:1px solid color-mix(in srgb,var(--answer) 55%,transparent);color:var(--answer);border-radius:6px;padding:9px 12px;font:inherit;font-size:18px;cursor:pointer;transition:background .15s}
+.opt:hover{background:color-mix(in srgb,var(--answer) 18%,transparent)}
+.opt.sel{background:color-mix(in srgb,var(--answer) 26%,transparent);border-width:2px;padding:8px 11px}
+.key{flex:none;min-width:24px;height:24px;border:1px solid color-mix(in srgb,var(--answer) 60%,transparent);border-radius:3px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.opt.sel .key{background:var(--answer);color:var(--bg)}
+.opt .lbl{flex:1}
+.opt .tick{opacity:0;width:18px}
+.opt.sel .tick{opacity:1}
+.other-in{margin-top:6px}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale button{flex:1 0 40px;min-width:40px;height:52px;background:color-mix(in srgb,var(--answer) 9%,transparent);border:1px solid color-mix(in srgb,var(--answer) 55%,transparent);color:var(--answer);border-radius:6px;font:inherit;font-size:18px;cursor:pointer}
+.scale button.sel{background:var(--answer);color:var(--bg)}
+.scale-labels{display:flex;justify-content:space-between;font-size:15px;opacity:.75;margin-top:10px;gap:20px}
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+.stars button{background:none;border:0;cursor:pointer;padding:2px;color:var(--answer);display:flex;flex-direction:column;align-items:center;font:inherit;font-size:13px;gap:4px}
+.stars svg{width:clamp(28px,6vw,40px);height:clamp(28px,6vw,40px)}
+.stars svg path{fill:transparent;stroke:currentColor;stroke-width:1.5}
+.stars button.on svg path{fill:currentColor}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:560px;min-height:150px;box-sizing:border-box;border:1.5px dashed color-mix(in srgb,var(--answer) 45%,transparent);border-radius:12px;padding:26px 20px;text-align:center;color:var(--answer);cursor:pointer;background:color-mix(in srgb,var(--answer) 5%,transparent);font-size:16px;line-height:1.4;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--answer);background:color-mix(in srgb,var(--answer) 10%,transparent)}
+.drop svg{width:30px;height:30px;opacity:.75;margin-bottom:4px}
+.drop b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.drop small{display:block;opacity:.65;font-size:13px}
+.files{margin-top:12px;font-size:15px;display:flex;flex-direction:column;gap:8px;max-width:560px}
+.files div{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid color-mix(in srgb,var(--answer) 22%,transparent);border-radius:10px;padding:10px 12px}
+.files div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.files button{background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font:inherit;font-size:13px;flex:none}
+.actions{display:flex;align-items:center;gap:14px;margin-top:26px}
+.center .actions{justify-content:center}
+.btn{background:var(--btn);color:var(--btnText);border:0;border-radius:6px;padding:11px 22px;font:inherit;font-size:19px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.hint{font-size:13px;opacity:.65}
+.hint b{font-weight:700}
+.time{font-size:14px;opacity:.7;margin-top:14px;display:flex;align-items:center;gap:6px;justify-content:center}
+.err{display:none;margin-top:14px;background:#fbe3e3;color:#a12222;border-radius:4px;padding:6px 10px;font-size:15px;align-items:center;gap:6px;width:max-content;max-width:100%}
+.err.show{display:inline-flex}
+.nav{position:fixed;right:18px;bottom:18px;display:flex;gap:2px;z-index:5}
+.nav button{width:38px;height:34px;background:var(--btn);color:var(--btnText);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav button:first-child{border-radius:5px 0 0 5px}
+.nav button:last-child{border-radius:0 5px 5px 0}
+.nav button:disabled{opacity:.45;cursor:default}
+.nav svg{width:16px;height:16px}
+.brand{position:fixed;left:18px;bottom:22px;font-size:12px;opacity:.45;z-index:4}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.done-icon{width:56px;height:56px;margin:0 auto 18px;color:var(--answer)}
+@media (max-width:639px){.hint{display:none}.brand{display:none}}
+
+/* ---------- Premium (white) ---------- */
+body.premium{--panel:#F4F4F2;--line:#E3E3E0;--muted:#686872}
+body.premium .progress{height:3px;background:var(--line)}
+body.premium .progress i{background:var(--btn)}
+body.premium .welcome h1,body.premium .end h1{font-family:var(--hfont),sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.08;font-size:clamp(28px,4.6vw,46px);margin-bottom:18px}
+body.premium h1{font-weight:500;line-height:1.3;letter-spacing:-.005em}
+body.premium .desc{color:var(--muted);opacity:1}
+body.premium .label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+body.premium .q-num{display:none}
+body.premium .req{color:var(--btn)}
+body.premium input.line,body.premium textarea.line{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font-size:18px;padding:14px 16px}
+body.premium input.line:focus,body.premium textarea.line:focus{border:1px solid var(--answer);outline:2px solid var(--answer);outline-offset:0;padding:14px 16px}
+body.premium input.line::placeholder,body.premium textarea.line::placeholder{color:var(--muted);opacity:.7}
+body.premium textarea.line{min-height:120px}
+body.premium .sub-label{color:var(--muted);opacity:1;font-size:13px;margin-bottom:6px}
+body.premium .opt{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:13px 14px;font-size:17px}
+body.premium .opt:hover{background:#ecece9;border-color:#cfcfca}
+body.premium .opt.sel{background:#fff;border:2px solid var(--answer);padding:12px 13px}
+body.premium .key{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:4px}
+body.premium .opt.sel .key{background:var(--answer);border-color:var(--answer);color:#fff}
+body.premium .opt .tick{color:var(--answer)}
+body.premium .scale button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px}
+body.premium .scale button:hover{border-color:#cfcfca}
+body.premium .scale button.sel{background:var(--answer);border-color:var(--answer);color:#fff}
+body.premium .scale-labels{color:var(--muted);opacity:1}
+body.premium .stars button{color:var(--answer)}
+body.premium .drop{border:1.5px dashed #cfcfca;background:var(--panel);color:var(--text)}
+body.premium .drop:hover,body.premium .drop.over{border-color:var(--answer);background:#ecece9}
+body.premium .files div{border-color:var(--line);background:#fff}
+body.premium .btn{border-radius:8px;padding:15px 26px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:none}
+body.premium .hint{color:var(--muted);opacity:1}
+body.premium .time{color:var(--muted);opacity:1}
+body.premium .err{background:#fbeceb;color:var(--btn)}
+body.premium .nav button{background:var(--answer);color:#fff}
+body.premium .done-icon{color:var(--btn)}
+body.premium .media img{border-radius:12px}
+body.premium .brandmark{position:fixed;top:20px;left:22px;font-family:var(--hfont),sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);z-index:4}
+@media (max-width:639px){body.premium .brandmark{top:16px;left:16px;font-size:12px}}
+/* progress bar */
+.progress i{transition:width .7s cubic-bezier(.22,1.2,.36,1)}
+body.has-pp .progress{display:none}
+.pp{position:fixed;top:22px;left:240px;right:24px;z-index:6;display:flex;align-items:center;gap:14px;color:var(--text);font-size:13px;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.pp.on{opacity:1;transform:none}
+.pp-bar{position:relative;flex:1;height:10px;border-radius:10px;background:color-mix(in srgb,var(--text) 10%,transparent);transition:box-shadow .6s}
+.pp-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:10px;background:var(--btn);overflow:hidden;transition:width .75s cubic-bezier(.22,1.15,.36,1)}
+.pp-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%)}
+.pp.bump .pp-bar{box-shadow:0 0 0 5px color-mix(in srgb,var(--btn) 16%,transparent)}
+.pp.bump .pp-bar i::after{animation:ppShine .9s ease .2s}
+.pp-c{white-space:nowrap;display:flex;align-items:baseline;gap:4px}
+.pp-c b{font-weight:700;font-size:15px;display:inline-block}
+.pp.bump .pp-c b{animation:ppPop .5s cubic-bezier(.22,1.4,.36,1)}
+.pp .of{opacity:.55}
+.pp-p{font-weight:600;opacity:.75;margin-left:6px}
+.pp.done .pp-p{opacity:1;color:var(--btn)}
+.pp-toast{position:absolute;top:20px;left:0;transform:translate(-50%,-4px) scale(.96);background:var(--text);color:var(--bg);font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.22,1.4,.36,1);white-space:nowrap}
+.pp-toast::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:1px}
+.pp-toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+@keyframes ppPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes ppShine{to{transform:translateX(100%)}}
+@media (max-width:639px){.pp{top:58px;left:16px!important;right:16px;gap:10px}.pp-bar{height:8px}.pp-p{display:none}body.has-pp .stage{padding-top:96px}}
+@media (prefers-reduced-motion:reduce){.pp,.pp-bar,.pp-bar i,.pp-toast{transition:none!important;animation:none!important}.pp.bump .pp-bar i::after,.pp.bump .pp-c b{animation:none}}
+</style>
+</head>
+<body class="__BODYCLASS__">
+<div class="progress"><i id="bar"></i></div>
+<div class="pp" id="pp" aria-live="polite"><span class="pp-bar" id="ppbar"><i id="ppb"></i><span class="pp-toast" id="ppt"></span></span><span class="pp-c"><b id="ppn">0</b><span class="of">of <span id="ppt-total">0</span></span><span class="pp-p" id="ppp">0%</span></span></div>
+__LOGO__
+<main class="stage" id="stage"><div class="card in" id="card"></div></main>
+<div class="nav"><button id="up" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l5-5 5 5"/></svg></button><button id="down" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l5 5 5-5"/></svg></button></div>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<script>
+const FORM = __DATA__;
+(function(){
+const $ = (s, el=document) => el.querySelector(s);
+const card = $('#card'), bar = $('#bar');
+const items = FORM.items;
+const welcome = FORM.settings.skipWelcome ? null : items.find(i => i.type === 'welcome');
+const questions = items.filter(i => !['welcome','end','redirect'].includes(i.type));
+const terminal = items.find(i => i.type === 'end' || i.type === 'redirect');
+const steps = (welcome ? [welcome] : []).concat(questions);
+const KEY = 'sosf:' + FORM.id;
+let state = { idx: 0, answers: {}, startedAt: Date.now() };
+const PREVIEW = !!FORM.preview;
+const PREMIUM = document.body.classList.contains('premium');
+if (PREVIEW) { const k = steps.findIndex(s => s.id === FORM.start); if (k >= 0) state.idx = k; else if (FORM.start) { const t = items.find(i => i.id === FORM.start); if (t && (t.type === 'end' || t.type === 'redirect')) state.showEnd = true; } }
+else {
+  // pick up where they left off, even after closing the tab, for up to 60 days, and even if the form was edited since
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.answers && (!s.savedAt || Date.now() - s.savedAt < 60 * 864e5)) {
+      const ids = new Set(items.map(i => i.id));
+      s.answers = Object.fromEntries(Object.entries(s.answers).filter(([k]) => ids.has(k)));
+      let k = s.stepId ? steps.findIndex(x => x.id === s.stepId) : -1;
+      if (k < 0) k = Math.min(Math.max(0, Number(s.idx) || 0), Math.max(0, steps.length - 1));
+      s.idx = k; delete s.showEnd;
+      if (Object.keys(s.answers).length || k > 0) { state = s; state.resumed = true; }
+    }
+  } catch (e) {}
+}
+if (!state.sid) state.sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 24);
+let lastSync = '';
+function syncPartial(leaving){
+  if (PREVIEW || busy || FORM.settings.anonymous) return;
+  const answers = state.answers || {};
+  if (!Object.keys(answers).length) return;
+  const body = JSON.stringify({ sid: state.sid, answers, startedAt: state.startedAt, step: state.idx, of: steps.length, hp: (document.getElementById('hp') || {}).value || '', params: Object.fromEntries(new URLSearchParams(location.search)) });
+  if (body === lastSync) return;
+  lastSync = body;
+  try { fetch('/api/progress/' + FORM.id, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: leaving && body.length < 60000 }).catch(() => { lastSync = ''; }); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') syncPartial(true); });
+addEventListener('pagehide', () => syncPartial(true));
+const save = () => { if (PREVIEW) return; try { state.v = FORM.version; state.savedAt = Date.now(); state.stepId = steps[state.idx] && steps[state.idx].id; const { resumed, ...keep } = state; localStorage.setItem(KEY, JSON.stringify(keep)); } catch (e) {} };
+const clearSave = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+let busy = false;
+
+const arrow = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M6.5 1.5l4.5 4.5-4.5 4.5-.9-.9 3-3H1v-1.2h7.6l-3-3z"/></svg>';
+const tick = '<svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const star = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const letter = n => n < 26 ? String.fromCharCode(65 + n) : String(n + 1);
+// "show only if": a question appears only when an earlier choice question has a given answer
+const shown = it => { const c = it && it.showIf; if (!c || !c.q) return true; const a = state.answers[c.q]; return Array.isArray(a) ? a.includes(c.eq) : a === c.eq; };
+let numbered = [];
+const refreshNumbered = () => { numbered = questions.filter(q => q.type !== 'statement' && shown(q)); };
+refreshNumbered();
+const qNum = q => numbered.indexOf(q) + 1;
+
+function media(it){
+  if (!it.media || !it.media.url) return '';
+  if (it.media.type === 'video') {
+    const u = it.media.url; const yt = u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); const vm = u.match(/vimeo\.com\/(\d+)/);
+    const src = yt ? 'https://www.youtube.com/embed/' + yt[1] : vm ? 'https://player.vimeo.com/video/' + vm[1] : u;
+    return '<div class="media"><iframe src="' + esc(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+  }
+  return '<div class="media"><img src="' + esc(it.media.url) + '" alt=""></div>';
+}
+
+// progress: questions completed so far, out of all numbered questions
+const SHOW_PP = FORM.settings.progress !== false && numbered.length > 1;
+const pp = $('#pp'), ppn = $('#ppn'), ppb = $('#ppb'), ppp = $('#ppp'), ppt = $('#ppt');
+$('#ppt-total').textContent = numbered.length;
+if (SHOW_PP) document.body.classList.add('has-pp');
+function placeBar(){
+  const lw = document.querySelector('.logo-wrap,.brandmark');
+  pp.style.left = innerWidth >= 640 ? ((lw ? lw.getBoundingClientRect().right : 0) + 28) + 'px' : '';
+}
+placeBar(); addEventListener('resize', placeBar); if (document.fonts) document.fonts.ready.then(placeBar);
+const placeToast = pct => { const w = $('#ppbar').clientWidth; const tw = ppt.offsetWidth || 120; const x = Math.max(tw / 2, Math.min(w - tw / 2, w * pct / 100)); ppt.style.left = x + 'px'; };
+let shownPct = null, shownN = null, toastTimer = null;
+const doneCount = () => steps.slice(0, state.idx).filter(s => numbered.includes(s)).length;
+function countTo(el, from, to){
+  if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to; return; }
+  const t0 = performance.now(), d = 450;
+  const tick = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+let lastPct = 0;
+function toast(msg){ ppt.textContent = msg; placeToast(lastPct); ppt.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => ppt.classList.remove('on'), 2200); }
+function updateProgress(final){
+  refreshNumbered(); $('#ppt-total').textContent = numbered.length;
+  const total = numbered.length;
+  const n = final ? total : doneCount();
+  // starting the form counts as a step, so the bar moves the moment they press Start
+  const hasStart = !!welcome;
+  const started = hasStart && (final || state.idx > 0) ? 1 : 0;
+  const units = total + (hasStart ? 1 : 0);
+  let pct = units ? Math.round((n + started) / units * 100) : 0;
+  if (started && !final) pct = Math.max(pct, 5);
+  if (final) pct = 100;
+  bar.style.width = pct + '%';
+  if (!SHOW_PP) return;
+  const it = steps[state.idx];
+  pp.classList.toggle('on', final || (it && it.type !== 'welcome'));
+  ppb.style.width = pct + '%'; lastPct = pct;
+  ppp.textContent = final ? 'Done' : pct + '%';
+  pp.classList.toggle('done', !!final);
+  const prev = shownN == null ? n : shownN;
+  countTo(ppn, prev, n);
+  if (shownPct != null && pct > shownPct) {
+    pp.classList.remove('bump'); void pp.offsetWidth; pp.classList.add('bump');
+    setTimeout(() => pp.classList.remove('bump'), 900);
+    state.ms = state.ms || {};
+    const isLast = it && numbered.includes(it) && qNum(it) === total && total > 3;
+    const marks = [[25, 'Nice. A quarter done.'], [50, 'Halfway there.'], [75, 'Three quarters. Keep going.']];
+    let msg = null;
+    if (started && n === 0 && !state.ms.start) { msg = "Let's go."; state.ms.start = 1; }
+    for (const [m, text] of marks) if (pct >= m && !state.ms[m] && total >= 6) { msg = text; state.ms[m] = 1; }
+    if (isLast && !state.ms.last) { msg = 'Last one.'; state.ms.last = 1; }
+    if (final) msg = 'All done.';
+    if (msg) setTimeout(() => toast(msg), n === 0 ? 250 : 0);
+    save();
+  }
+  shownN = n; shownPct = pct;
+}
+
+let moving = false;
+function render(dir){
+  const it = steps[state.idx];
+  if (dir) { moving = true; setTimeout(() => { moving = false; }, 140); }
+  updateProgress();
+  $('#up').disabled = state.idx === 0;
+  $('#down').disabled = state.idx >= steps.length - 1 || it.type === 'welcome';
+  const html = it.type === 'welcome' ? welcomeHtml(it) : questionHtml(it);
+  if (!dir) { card.innerHTML = html; bind(it); return; }
+  card.className = 'card ' + (dir > 0 ? 'out-up' : 'out-down');
+  setTimeout(() => {
+    card.innerHTML = html; card.className = 'card ' + (dir > 0 ? 'out-down' : 'out-up');
+    $('#stage').scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => { card.className = 'card in'; bind(it); }));
+  }, 100);
+}
+
+function welcomeHtml(it){
+  const mins = Math.max(1, Math.round(questions.filter(q => q.type !== 'statement').length * 10 / 60));
+  return '<div class="welcome center">' + media(it) + '<h1>' + it.title + '</h1>' + (it.description ? '<div class="desc">' + it.description + '</div>' : '') +
+    '<div class="actions"><button class="btn" data-next>' + esc(it.button || 'Start') + '</button><span class="hint">press <b>Enter ↵</b></span></div>' +
+    (FORM.settings.showTime ? '<div class="time"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Takes ' + mins + ' minute' + (mins > 1 ? 's' : '') + '</div>' : '') + '</div>';
+}
+
+function questionHtml(it){
+  const a = state.answers[it.id];
+  const n = qNum(it);
+  let body = '';
+  const ph = { short: 'Type your answer here...', long: 'Type your answer here...', email: 'name@example.com', number: 'Type your answer here...', phone: '0412 345 678', url: 'https://' };
+  switch (it.type) {
+    case 'short': case 'email': case 'number': case 'phone': case 'url': {
+      const t = { short: 'text', email: 'email', number: 'text', phone: 'tel', url: 'url' }[it.type];
+      const im = it.type === 'number' ? ' inputmode="decimal"' : '';
+      body = '<input class="line" id="in" type="' + t + '"' + im + ' placeholder="' + ph[it.type] + '" value="' + esc(a || '') + '" autocomplete="' + ({email:'email',phone:'tel',url:'url'}[it.type] || 'off') + '">';
+      if (it.type === 'number' && it.prefix) body = '<div class="pfx"><span>' + esc(it.prefix) + '</span>' + body + '</div>';
+      break; }
+    case 'long':
+      body = '<textarea class="line" id="in" rows="1" placeholder="' + ph.long + '">' + esc(a || '') + '</textarea>'; break;
+    case 'date':
+      body = '<input class="line" id="in" type="date" value="' + esc(a || '') + '">'; break;
+    case 'choice': {
+      const sel = Array.isArray(a) ? a : (a == null ? [] : [a]);
+      const opts = it.options.map((o, k) => '<button type="button" class="opt' + (sel.includes(o) ? ' sel' : '') + '" data-opt="' + esc(o) + '">' + (FORM.settings.letters ? '<span class="key">' + letter(k) + '</span>' : '') + '<span class="lbl">' + esc(o) + '</span>' + tick + '</button>').join('');
+      const otherVal = sel.find(v => !it.options.includes(v));
+      const other = it.other ? '<button type="button" class="opt' + (otherVal != null ? ' sel' : '') + '" data-other>' + (FORM.settings.letters ? '<span class="key">' + letter(it.options.length) + '</span>' : '') + '<span class="lbl">Other</span>' + tick + '</button><input class="line other-in" id="other" placeholder="Type your answer..." style="display:' + (otherVal != null ? 'block' : 'none') + '" value="' + esc(otherVal || '') + '">' : '';
+      body = (it.multi ? '<div class="hint" style="margin-bottom:10px;display:block">Choose as many as you like</div>' : '') + '<div class="opts">' + opts + other + '</div>';
+      break; }
+    case 'scale': {
+      let b = ''; for (let v = it.min; v <= it.max; v++) b += '<button type="button" data-v="' + v + '" class="' + (a == v ? 'sel' : '') + '">' + v + '</button>';
+      body = '<div class="scale">' + b + '</div>' + ((it.minLabel || it.maxLabel) ? '<div class="scale-labels"><span>' + esc(it.minLabel || '') + '</span><span>' + esc(it.maxLabel || '') + '</span></div>' : '');
+      break; }
+    case 'rating': {
+      let b = ''; for (let v = 1; v <= (it.max || 5); v++) b += '<button type="button" data-v="' + v + '" class="' + (a >= v ? 'on' : '') + '">' + star + '<span>' + v + '</span></button>';
+      body = '<div class="stars">' + b + '</div>'; break; }
+    case 'file': {
+      const fl = Array.isArray(a) ? a : [];
+      body = '<label class="drop" id="drop"><input type="file" id="file" multiple hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span><b>Choose files</b> or drag them here</span><small>Up to 20MB each</small></label><div class="files" id="files">' + fl.map((f, k) => '<div><span>' + esc(f.name) + '</span><button type="button" data-rm="' + k + '">Remove</button></div>').join('') + '</div>';
+      break; }
+    case 'contact': case 'address': {
+      const v = a || {};
+      body = '<div class="grid2">' + it.fields.map(f => '<label class="' + (['address_line_1','address_line_2','email'].includes(f.key) ? 'full' : '') + '"><span class="sub-label">' + esc(f.label) + (f.required ? ' <span class="req">*</span>' : '') + '</span><input class="line" data-k="' + f.key + '" type="' + (f.key === 'email' ? 'email' : f.key === 'phone' ? 'tel' : 'text') + '" value="' + esc(v[f.key] || '') + '"></label>').join('') + '</div>';
+      break; }
+    case 'statement': body = ''; break;
+  }
+  const btnLabel = it.type === 'statement' ? (it.button || 'Continue') : (state.idx === steps.length - 1 ? 'Submit' : 'OK');
+  const hint = it.type === 'long' ? 'press <b>Shift ⇧ + Enter ↵</b> to make a line break' : 'press <b>Enter ↵</b>';
+  const showCount = PREMIUM && n > 0;
+  const lbl = showCount || it.section ? '<div class="label">' + (it.section ? '<span class="sec" style="' + secStyle(it.sectionStyle) + '">' + esc(it.section) + '</span>' + (showCount ? '<span class="lsep">·</span>' : '') : '') + (showCount ? 'Question ' + n + (questions.some(q => q.showIf && q.showIf.q) ? '' : ' of ' + numbered.length) : '') + '</div>' : '';
+  return media(it) + '<div class="q-head">' + (n > 0 ? '<span class="q-num">' + n + arrow + '</span>' : '') + '<div style="flex:1">' + lbl + '<h1>' + it.title + (it.required ? ' <span class="req">*</span>' : '') + '</h1>' + (it.description ? '<div class="desc">' + it.description + '</div>' : '') +
+    '<div class="body">' + body + '</div><div class="err" id="err"></div><div class="actions"><button class="btn" data-next>' + esc(btnLabel) + (btnLabel === 'OK' ? ' <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : '') + '</button><span class="hint">' + hint + '</span></div></div></div>';
+}
+
+// In the editor preview, never pull the cursor out of the editor while you are typing there.
+function autoFocus(el){ setTimeout(() => { if (PREVIEW && !document.hasFocus()) return; el.focus({ preventScroll: true }); }, 60); }
+// Section label style set in the builder: colour, weight, italic, underline, capitals, size
+function secStyle(s){
+  if (!s) return '';
+  let c = '';
+  if (/^#[0-9a-f]{3,8}$/i.test(s.color || '')) c += 'color:' + s.color + ';';
+  if (s.weight) c += 'font-weight:' + ({ regular: 500, bold: 700, thick: 800 }[s.weight] || 500) + ';';
+  if (s.italic) c += 'font-style:italic;';
+  if (s.underline) c += 'text-decoration:underline;text-decoration-thickness:' + (s.weight === 'thick' ? 2 : 1) + 'px;text-underline-offset:3px;';
+  if (s.caps === false) c += 'text-transform:none;letter-spacing:.01em;';
+  if (s.size) c += 'font-size:' + ({ s: 11, m: 14, l: 18 }[s.size] || 11) + 'px;';
+  return c;
+}
+function setAns(it, v){ state.answers[it.id] = v; save(); }
+function showErr(msg){ const e = $('#err'); if (!e) return; e.innerHTML = '⚠ ' + esc(msg); e.classList.add('show'); }
+
+function bind(it){
+  card.querySelectorAll('[data-next]').forEach(b => b.onclick = next);
+  const inp = $('#in');
+  if (inp) {
+    inp.oninput = () => { setAns(it, inp.value); if (inp.tagName === 'TEXTAREA') autosize(inp); $('#err')?.classList.remove('show'); };
+    if (inp.tagName === 'TEXTAREA') autosize(inp);
+    autoFocus(inp);
+  }
+  if (it.type === 'choice') {
+    const other = $('#other');
+    card.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      let sel = Array.isArray(state.answers[it.id]) ? [...state.answers[it.id]] : (state.answers[it.id] != null ? [state.answers[it.id]] : []);
+      if (b.hasAttribute('data-other')) {
+        const on = !b.classList.contains('sel');
+        if (!it.multi) { card.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); sel = []; }
+        b.classList.toggle('sel', on); other.style.display = on ? 'block' : 'none';
+        if (on) { other.focus(); if (other.value) sel.push(other.value); } else sel = sel.filter(v => it.options.includes(v));
+        setAns(it, it.multi ? sel : (sel[0] ?? null));
+        return;
+      }
+      const v = b.getAttribute('data-opt');
+      if (it.multi) { b.classList.toggle('sel'); sel = b.classList.contains('sel') ? [...sel, v] : sel.filter(x => x !== v); setAns(it, sel); }
+      else {
+        card.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); if (other) other.style.display = 'none';
+        setAns(it, v); $('#err')?.classList.remove('show'); setTimeout(next, 90);
+      }
+    });
+    if (other) other.oninput = () => {
+      if (it.multi) { const sel = (state.answers[it.id] || []).filter(v => it.options.includes(v)); if (other.value) sel.push(other.value); setAns(it, sel); }
+      else setAns(it, other.value || null);
+    };
+  }
+  if (it.type === 'scale') card.querySelectorAll('.scale button').forEach(b => b.onclick = () => {
+    card.querySelectorAll('.scale button').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); setAns(it, Number(b.dataset.v)); setTimeout(next, 90);
+  });
+  if (it.type === 'rating') card.querySelectorAll('.stars button').forEach(b => b.onclick = () => {
+    const v = Number(b.dataset.v); card.querySelectorAll('.stars button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= v)); setAns(it, v); setTimeout(next, 90);
+  });
+  if (it.type === 'contact' || it.type === 'address') {
+    card.querySelectorAll('[data-k]').forEach((x, k) => { x.oninput = () => { const v = { ...(state.answers[it.id] || {}) }; v[x.dataset.k] = x.value; setAns(it, v); }; if (k === 0) autoFocus(x); });
+  }
+  if (it.type === 'file') {
+    const fi = $('#file'), drop = $('#drop');
+    const up = async (files) => {
+      for (const f of files) {
+        if (f.size > 20 * 1024 * 1024) { showErr(f.name + ' is over 20MB'); continue; }
+        const row = document.createElement('div'); row.innerHTML = '<span>' + esc(f.name) + '</span><span>Uploading…</span>'; $('#files').appendChild(row);
+        try {
+          const r = await fetch('/api/upload/' + FORM.id + '?name=' + encodeURIComponent(f.name), { method: 'POST', headers: { 'content-type': f.type || 'application/octet-stream' }, body: f });
+          const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Upload failed');
+          const list = Array.isArray(state.answers[it.id]) ? state.answers[it.id] : [];
+          list.push({ id: j.id, name: f.name, size: f.size }); setAns(it, list);
+        } catch (e) { showErr(e.message); }
+        render();
+      }
+    };
+    fi.onchange = () => up([...fi.files]);
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over'); drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); up([...e.dataTransfer.files]); };
+    card.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const l = state.answers[it.id] || []; l.splice(Number(b.dataset.rm), 1); setAns(it, l); render(); });
+  }
+}
+
+function autosize(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+function validate(it){
+  // statements and welcome screens have nothing to answer, even if marked required
+  if (!it || it.type === 'statement' || it.type === 'welcome') return '';
+  const a = state.answers[it.id];
+  const empty = a == null || a === '' || (Array.isArray(a) && !a.length);
+  if (it.type === 'contact' || it.type === 'address') {
+    for (const f of it.fields) { const v = (a || {})[f.key]; if ((f.required || (it.required && f.key !== 'address_line_2' && f.key !== 'company')) && !v) return 'Please fill in ' + f.label.toLowerCase(); }
+    if (a && a.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) return 'Hmm… that email doesn\'t look right';
+    return '';
+  }
+  if (it.required && empty) return 'Please fill this in';
+  if (empty) return '';
+  if (it.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)) return 'Hmm… that email doesn\'t look right';
+  if (it.type === 'number' && !/^[\d\s+().,-]+$/.test(String(a).replace(/^\s*\$/, ''))) return 'Numbers only please';
+  if (it.type === 'url' && !/^(https?:\/\/)?[^\s.]+\.[^\s]+$/i.test(a)) return 'Hmm… that link doesn\'t look right';
+  return '';
+}
+
+function next(){
+  if (busy || moving) return;
+  const it = steps[state.idx];
+  if (it.type !== 'welcome') { const e = validate(it); if (e) return showErr(e); }
+  let j = state.idx + 1; while (j < steps.length && !shown(steps[j])) j++;
+  if (j >= steps.length) return submit();
+  state.idx = j; save(); render(1); syncPartial();
+}
+function prev(){ if (state.idx > 0 && !busy) { let k = state.idx - 1; while (k > 0 && !shown(steps[k])) k--; state.idx = k; save(); render(-1); } }
+
+async function submit(){
+  busy = true; const b = card.querySelector('[data-next]'); if (b) { b.disabled = true; b.textContent = 'Submitting…'; }
+  // find the first unanswered required question
+  for (let k = 0; k < steps.length; k++) { const it = steps[k]; if (it.type !== 'welcome' && shown(it) && validate(it)) { busy = false; state.idx = k; render(-1); setTimeout(() => showErr(validate(it)), 400); return; } }
+  try {
+    if (PREVIEW) { busy = false; showEnd(); return; }
+    const params = Object.fromEntries(new URLSearchParams(location.search));
+    const r = await fetch('/api/submit/' + FORM.id, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ answers: Object.fromEntries(Object.entries(state.answers).filter(([k]) => shown(items.find(i => i.id === k)))), startedAt: state.startedAt, hp: $('#hp').value, params, sid: state.sid }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Something went wrong');
+    clearSave();
+    if (FORM.settings.oneEach) { try { localStorage.setItem('sosf-done:' + FORM.id, '1'); } catch (e) {} }
+    if (terminal && terminal.type === 'redirect' && terminal.url) { updateProgress(true); setTimeout(() => { location.href = terminal.url; }, 700); return; }
+    showEnd();
+  } catch (e) { busy = false; if (b) { b.disabled = false; b.textContent = 'Submit'; } showErr(e.message + '. Please try again.'); }
+}
+
+// ---------- one-page layout ----------
+function renderPage(){
+  document.body.classList.add('onepage');
+  document.querySelector('.nav').style.display = 'none';
+  const field = it => {
+    const a = state.answers[it.id];
+    if (it.type === 'choice') {
+      const sel = Array.isArray(a) ? a : (a == null ? [] : [a]);
+      return '<div class="opts">' + it.options.map((o, k) => '<button type="button" class="opt' + (sel.includes(o) ? ' sel' : '') + '" data-opt="' + esc(o) + '">' + (FORM.settings.letters ? '<span class="key">' + letter(k) + '</span>' : '') + '<span class="lbl">' + esc(o) + '</span>' + tick + '</button>').join('') + '</div>';
+    }
+    if (it.type === 'long') return '<textarea class="line" data-in rows="3" placeholder="Type your answer here...">' + esc(a || '') + '</textarea>';
+    if (it.type === 'statement') return '';
+    const t = { email: 'email', phone: 'tel', url: 'url' }[it.type] || 'text';
+    return '<input class="line" data-in type="' + t + '"' + (it.type === 'number' ? ' inputmode="decimal"' : '') + ' placeholder="Type your answer here..." value="' + esc(a || '') + '" autocomplete="' + (/name/i.test(it.title) ? 'name' : 'off') + '">';
+  };
+  let h = FORM.settings.hero ? '<div class="hero"><img src="' + esc(FORM.settings.hero) + '" alt=""></div>' : '';
+  if (FORM.settings.pageTitle) h += '<div class="ptitle">' + esc(FORM.settings.pageTitle) + '</div>';
+  if (FORM.settings.heroVideo) h += '<div class="pvid' + (FORM.settings.heroVideoSize === 'half' ? ' half' : '') + '">' + media({ media: { type: 'video', url: FORM.settings.heroVideo } }) + '</div>';
+  for (const it of questions) {
+    const lbl = it.section ? '<div class="label"><span class="sec" style="' + secStyle(it.sectionStyle) + '">' + esc(it.section) + '</span></div>' : '';
+    h += '<section class="pq" data-id="' + esc(it.id) + '"' + (shown(it) ? '' : ' hidden') + '>' + lbl + '<h2>' + it.title + (it.required ? ' <span class="req">*</span>' : '') + '</h2>' + (it.description ? '<div class="desc">' + it.description + '</div>' : '') + (it.media ? '<div style="margin-top:14px">' + media(it) + '</div>' : '') + '<div class="body">' + field(it) + '</div><div class="err"></div></section>';
+  }
+  h += '<div class="pactions"><button class="btn" id="psub">Submit</button></div><div class="err" id="pserr"></div>';
+  if (FORM.settings.bottomVideo) h += '<div class="pvid">' + (FORM.settings.bottomVideoTitle ? '<h2 style="margin-bottom:14px">' + esc(FORM.settings.bottomVideoTitle) + '</h2>' : '') + media({ media: { type: 'video', url: FORM.settings.bottomVideo } }) + '</div>';
+  card.innerHTML = '<div class="page">' + h + '</div>';
+  const sync = () => { for (const sec of card.querySelectorAll('.pq')) { const it = questions.find(q => q.id === sec.dataset.id); sec.hidden = !shown(it); } };
+  for (const sec of card.querySelectorAll('.pq')) {
+    const it = questions.find(q => q.id === sec.dataset.id);
+    const errEl = sec.querySelector('.err');
+    const inp = sec.querySelector('[data-in]');
+    if (inp) inp.addEventListener('input', () => { state.answers[it.id] = inp.value; errEl.classList.remove('on'); save(); });
+    sec.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const o = b.dataset.opt;
+      if (it.multi) { const cur = Array.isArray(state.answers[it.id]) ? state.answers[it.id] : []; state.answers[it.id] = cur.includes(o) ? cur.filter(x => x !== o) : cur.concat(o); b.classList.toggle('sel'); }
+      else { state.answers[it.id] = o; sec.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); }
+      errEl.classList.remove('on'); save(); sync();
+    });
+  }
+  $('#psub').onclick = async () => {
+    if (busy) return;
+    let first = null;
+    for (const sec of card.querySelectorAll('.pq')) {
+      const it = questions.find(q => q.id === sec.dataset.id); const errEl = sec.querySelector('.err');
+      const e = shown(it) && it.type !== 'statement' ? validate(it) : '';
+      errEl.textContent = e; errEl.classList.toggle('on', !!e);
+      if (e && !first) first = sec;
+    }
+    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (PREVIEW) { showEnd(); return; }
+    busy = true; const b = $('#psub'); b.disabled = true; b.textContent = 'Submitting…';
+    try {
+      const params = Object.fromEntries(new URLSearchParams(location.search));
+      const answers = Object.fromEntries(Object.entries(state.answers).filter(([k]) => shown(items.find(i => i.id === k))));
+      const r = await fetch('/api/submit/' + FORM.id, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ answers, startedAt: state.startedAt, hp: $('#hp').value, params }) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Something went wrong');
+      clearSave();
+      if (FORM.settings.oneEach) { try { localStorage.setItem('sosf-done:' + FORM.id, '1'); } catch (e) {} }
+      if (terminal && terminal.type === 'redirect' && terminal.url) { location.href = terminal.url; return; }
+      $('#stage').scrollTop = 0; showEnd();
+    } catch (e) { busy = false; b.disabled = false; b.textContent = 'Submit'; const pe = $('#pserr'); pe.textContent = e.message + '. Please try again.'; pe.classList.add('on'); pe.style.display = 'flex'; }
+  };
+}
+
+function showResume(){
+  const n = Object.keys(state.answers || {}).length;
+  const el = document.createElement('div'); el.className = 'resume';
+  el.innerHTML = '<span>Welcome back. You\'re right where you left off' + (n ? ' with ' + n + ' answer' + (n === 1 ? '' : 's') + ' saved' : '') + '.</span><button type="button">Start over</button>';
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  el.querySelector('button').onclick = () => { if (!confirm('Start this form again from the beginning? Your saved answers will be cleared.')) return; clearSave(); location.reload(); };
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); }, 9000);
+}
+
+function showEnd(){
+  updateProgress(true);
+  setTimeout(() => pp.classList.remove('on'), 2600);
+  card.className = 'card out-up';
+  setTimeout(() => {
+    const t = terminal || { title: 'Thank you. Your answers are in.' };
+    const redirectNote = PREVIEW && t.type === 'redirect' ? '<div class="desc">Preview: people go to ' + esc(t.url || '(no URL set)') + ' after submitting.</div>' : '';
+    card.innerHTML = '<div class="center end">' + (t.type === 'redirect' ? '' : media(t)) + '<svg class="done-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg><h1>' + (t.type === 'redirect' ? 'Redirect' : t.title) + '</h1>' + (t.description && t.type !== 'redirect' ? '<div class="desc">' + t.description + '</div>' : '') + redirectNote + '</div>';
+    document.querySelector('.nav').style.display = 'none'; card.className = 'card in';
+  }, 100);
+}
+$('#up').onclick = prev; $('#down').onclick = next;
+document.addEventListener('keydown', e => {
+  const it = steps[state.idx]; const tag = (e.target.tagName || '').toLowerCase(); const typing = tag === 'input' || tag === 'textarea';
+  if (e.key === 'Enter' && !(tag === 'textarea' && e.shiftKey)) { if (tag === 'button' && e.target.closest('.opt,.scale,.stars')) return; e.preventDefault(); next(); return; }
+  if (typing) return;
+  if (it.type === 'choice' && FORM.settings.letters && /^[a-z]$/i.test(e.key)) { const k = e.key.toUpperCase().charCodeAt(0) - 65; const b = card.querySelectorAll('.opt')[k]; if (b) { e.preventDefault(); b.click(); } }
+  if ((it.type === 'scale' || it.type === 'rating') && /^\d$/.test(e.key)) { const b = card.querySelector('[data-v="' + (e.key === '0' ? 10 : e.key) + '"]'); if (b) b.click(); }
+});
+if (state.idx >= steps.length) state.idx = 0;
+if (FORM.closed) { card.innerHTML = '<div class="center"><h1>' + (FORM.closedMessage || 'This form is no longer accepting responses.') + '</h1></div>'; document.querySelector('.nav').style.display = 'none'; }
+else if (FORM.settings.oneEach && !PREVIEW && (() => { try { return localStorage.getItem('sosf-done:' + FORM.id); } catch (e) { return null; } })()) { card.innerHTML = '<div class="center"><h1>You\'ve already voted. Thank you.</h1></div>'; document.querySelector('.nav').style.display = 'none'; }
+else if (state.showEnd) showEnd();
+else if (state.resumed) { if (FORM.settings.layout === 'page') renderPage(); else render(); showResume(); }
+else if (FORM.settings.layout === 'page') renderPage();
+else render();
+})();
+</script>
+</body>
+</html>

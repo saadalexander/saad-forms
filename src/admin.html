@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F2;--panel:#FFFFFF;--ink:#27272C;--muted:#686872;--line:#E3E3E0;--sage:#151B1F;--sage-soft:#F4F4F2;--accent:#D2402F;--danger:#D2402F;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#FFFFFF;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+.poppins{font-family:Poppins,'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{height:56px;display:flex;align-items:center;gap:18px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{font-family:Poppins,'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:14px;display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand i{width:10px;height:10px;border-radius:2px;background:var(--accent);display:inline-block}
+.top nav{display:flex;gap:4px}
+.top nav a{padding:7px 12px;border-radius:8px;text-decoration:none;color:var(--muted)}
+.top nav a.on{background:var(--bg);color:var(--ink);font-weight:600}
+.top .sp{flex:1}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+h1{font-family:Poppins,'DM Sans',sans-serif;font-size:26px;margin:0 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
+.sub{color:var(--muted);margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#cfc9bc}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.danger{color:var(--danger)}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+table.list{width:100%;border-collapse:collapse}
+table.list th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid var(--line)}
+table.list td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.list tr:last-child td{border-bottom:0}
+table.list tr.click{cursor:pointer}
+table.list tr.click:hover td{background:#FAFAF9}
+.fname{font-weight:600;font-size:15px}
+.fmeta{color:var(--muted);font-size:12px;margin-top:2px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.live{background:#e3f0e6;color:#2f6b3d}
+.pill.draft{background:#efece6;color:#776f60}
+.pill.closed{background:#f5e6e6;color:#a33}
+mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+.shit{display:block;text-decoration:none;color:inherit;padding:12px 14px;border-bottom:1px solid var(--line)}
+.shit:hover{background:#faf9f6}
+.shh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px}
+.shh span{color:var(--muted);font-size:12px}.shh .pt{color:var(--accent);font-weight:600}
+.shq{font-size:12px;color:var(--muted);margin-top:7px}
+.sht{font-size:14px;line-height:1.45;margin-top:2px}
+.sres{margin-top:18px}.sres h3{font-size:14px;margin:0 0 8px;font-weight:600}
+.tstat{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#faf9f6;font-size:12.5px;color:var(--muted)}
+.tstat b{color:var(--ink);font-size:17px;font-weight:700;margin-right:2px}
+.tchip{display:inline-flex;align-items:center;gap:6px;background:#f3f2ee;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink);margin-top:8px}
+.markread{border:0;background:var(--accent);color:#fff;font:inherit;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;margin-left:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.markread:hover{filter:brightness(.92)}
+.markread.lg{font-size:13px;padding:9px 14px;border-radius:8px}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:0 6px;margin-left:6px}
+.num{font-variant-numeric:tabular-nums}
+.empty{padding:48px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#1d1f1e;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.login{max-width:360px;margin:12vh auto;padding:32px}
+.login h1{margin-bottom:18px}
+label.f,div.f{display:block;margin-bottom:14px}
+label.f>span,div.f>span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:500}
+.inp{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;outline:none}
+/* rich text: select or double-click words, then format from the pop-up bar or with Cmd+B / Cmd+I / Cmd+U */
+.rich-wrap{position:relative}
+.rich{min-height:70px;line-height:1.45;white-space:pre-wrap;word-break:break-word;cursor:text}
+.rich:focus{border-color:var(--ink)}
+.rich:empty:before{content:attr(data-ph);color:#aaa}
+.rich details{border:1px dashed var(--line);border-radius:6px;padding:4px 8px;margin:4px 0}
+.rich-tg{position:absolute;right:6px;top:-24px;border:0;background:none;color:var(--muted);font-size:11px;cursor:pointer;padding:2px 4px}
+.rich-tg:hover{color:var(--ink)}
+#rtb{position:fixed;z-index:1000;display:none;align-items:center;gap:2px;background:#1c1c1e;border-radius:9px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#rtb.on{display:flex}
+#rtb button{border:0;background:none;color:#fff;min-width:30px;height:30px;border-radius:6px;cursor:pointer;font:600 14px/1 inherit;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+#rtb button:hover,#rtb button.on{background:rgba(255,255,255,.16)}
+#rtb .dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid rgba(255,255,255,.85)}
+#rtb .sep{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 3px}
+#rtb input[type=color]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+#rtb:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#1c1c1e;border-bottom:0}
+.inp:focus{border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
+textarea.inp{resize:vertical;min-height:70px;line-height:1.45}
+.menu{position:relative}
+.menu-pop{position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.08);min-width:170px;z-index:30;display:none;padding:4px}
+.menu.open .menu-pop{display:block}
+.menu-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;cursor:pointer}
+.menu-pop button:hover{background:var(--bg)}
+/* activity panel */
+.act{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin:0 0 26px}
+.act .pnl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0;overflow:hidden}
+.act .ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.act .ph h3{font-family:Poppins,'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin:0}
+.act .ph .sp{flex:1}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #F0F0EE;cursor:pointer;border-radius:6px}
+.feed li:last-child{border-bottom:0}
+.feed li:hover{background:#FAFAF9}
+.feed .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.feed li.read .dot{background:transparent;border:1px solid #d9d9d5}
+.feed .who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
+.feed li.read .who{font-weight:500}
+.feed .fm{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.feed .tg{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted);white-space:nowrap}
+.feed .tm{font-size:12px;color:var(--muted);white-space:nowrap}
+.feedwrap{max-height:440px;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}
+.feed .xdel{flex:none;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:6px;font:inherit;font-size:12px;line-height:1;padding:5px 8px;cursor:pointer}
+.feed .xdel:hover{color:var(--accent);border-color:#f0c9c3;background:#fdf3f1}
+.act .ph .cnt{font-size:12px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tile{background:var(--bg);border-radius:10px;padding:12px}
+.tile .v{font-size:24px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.tile.hot .v{color:var(--accent)}
+.tile .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.newf a{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-bottom:1px solid #F0F0EE;text-decoration:none;border-radius:6px}
+.newf a:last-child{border-bottom:0}
+.newf a:hover{background:#FAFAF9}
+.newf .nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.newf .tm{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:860px){.act{grid-template-columns:1fr}}
+@media (max-width:640px){.feed li{flex-wrap:wrap;row-gap:2px}.feed .who{max-width:none;flex:1}.feed .fm{flex-basis:100%;order:3;padding-left:18px}.feed .tg{display:none}.tile .v{font-size:20px}.act .pnl{padding:14px}}
+/* reorder */
+.fc.ins-before{box-shadow:-3px 0 0 0 var(--ink)}
+.fc.ins-after{box-shadow:3px 0 0 0 var(--ink)}
+.sec-h .mv{border:1px solid var(--line);background:#fff;border-radius:6px;width:26px;height:24px;cursor:pointer;color:var(--muted);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.sec-h .mv:hover{color:var(--ink);border-color:#cfcfca}
+.sec-h .mv:disabled{opacity:.35;cursor:default}
+.sec-h .car{margin-left:8px !important}
+.sec-h .mvs{margin-left:auto;display:flex;gap:4px}
+/* people */
+.pl-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.pl-tools .inp{width:280px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none;letter-spacing:.02em}
+.av.lg{width:64px;height:64px;font-size:22px}
+.pcell{display:flex;align-items:center;gap:12px;min-width:0}
+.pcell .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcell .sub2{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;color:var(--ink);background:#fff;white-space:nowrap}
+.cat.tag{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on .c{color:#fff;opacity:.7}
+.ph-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ph-head h1{margin:0;cursor:text;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.ph-head h1:hover{background:var(--bg)}
+.ph-meta{color:var(--muted);font-size:14px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.ph-meta a{color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.pbox h3{font-family:Poppins,'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em;margin:0 0 12px}
+.facts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.fact2{background:var(--bg);border-radius:10px;padding:10px 12px}
+.fact2 .q{font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:4px}
+.fact2 .a{font-size:14.5px;font-weight:500;line-height:1.35;word-break:break-word}
+.fact2 .f{font-size:11px;color:var(--muted);margin-top:4px}
+.tl a{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #F0F0EE;text-decoration:none;border-radius:6px}
+.tl a:hover{background:#FAFAF9}
+.tl a:last-child{border-bottom:0}
+.tl .fn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.tl .tm{font-size:12px;color:var(--muted);white-space:nowrap}
+.tagin{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tagin .cat.tag button{background:none;border:0;color:#fff;opacity:.7;cursor:pointer;margin-left:4px;padding:0;font-size:12px}
+.tagin input{border:1px dashed var(--line);border-radius:999px;padding:3px 10px;font-size:12px;outline:none;width:130px}
+.tagin input:focus{border-color:var(--ink)}
+.words details{border-top:1px solid #F0F0EE;padding:10px 0}
+.words details:first-of-type{border-top:0}
+.words summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:10px;list-style:none}
+.words summary::-webkit-details-marker{display:none}
+.words summary .tm{font-weight:400;font-size:12px;color:var(--muted)}
+.words .qa2{margin:10px 0 0}
+.words .qa2 .q{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.words .qa2 .a{white-space:pre-wrap;line-height:1.5;font-size:14.5px}
+.dupe{background:#FFF7F5;border:1px solid #f0c9c3;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}.pl-tools .inp{width:100%}}
+.pgrid>div{min-width:0}
+@media (max-width:480px){.top .brand{font-size:0;gap:0}.top .brand i{width:12px;height:12px}}
+.facts2{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+@media (max-width:640px){.ptiles{grid-template-columns:repeat(2,1fr)!important}.ph-head .av.lg{width:48px;height:48px;font-size:17px}.top{gap:10px;padding:0 14px}.top nav a{padding:7px 7px}.words summary{flex-wrap:wrap}}
+/* category board */
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.board-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.board-tools .inp{width:240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:#cfcfca}
+.chip .c{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip .nd{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sec{margin-bottom:30px}
+.sec-h{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:14px;cursor:pointer;user-select:none}
+.sec-h h2{font-family:Poppins,'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.02em;margin:0}
+.sec-h .c{color:var(--muted);font-size:13px}
+.sec-h .car{margin-left:auto;color:var(--muted);transition:transform .2s;font-size:12px}
+.sec.col .sec-h .car{transform:rotate(-90deg)}
+.sec.col .sec-b{display:none}
+.sec-h.drop{background:#FAFAF9;outline:2px dashed var(--ink);outline-offset:-2px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.fc:hover{border-color:#cfcfca;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.fc.dragging{opacity:.4}
+.fc .t{font-weight:600;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;border-radius:6px;margin:-3px -6px;padding:3px 6px;cursor:text;transition:background .15s}
+.fc .t:hover{background:var(--bg)}
+.fc .t[contenteditable=true]{display:block;-webkit-line-clamp:unset;overflow:visible;background:#fff;outline:2px solid var(--ink);outline-offset:0;cursor:text}
+.fc .m{color:var(--muted);font-size:12.5px}
+.fc .stats{display:flex;align-items:baseline;gap:8px}
+.fc .big{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.fc .lbl{font-size:12px;color:var(--muted)}
+.fc .ft{display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:8px;border-top:1px solid #F0F0EE}
+.fc .ft .sp{flex:1}
+.fc .ft .when{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fc .ft .btn.sm{padding:4px 9px;font-size:12.5px}
+.brand{white-space:nowrap}
+.closed-t{background:none;border:0;color:var(--muted);cursor:pointer;padding:12px 2px 6px;font-size:13px}
+.closed-t:hover{color:var(--ink)}
+.closed-g{margin-top:6px}
+.closed-g .fc{background:#FAFAF9;min-height:0}
+.empty-sec{color:var(--muted);font-size:13px;padding:6px 2px 4px}
+@media (max-width:640px){.board-tools .inp{width:100%}.board-tools{width:100%}}
+/* folders */
+.fwrap{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+.fside{position:sticky;top:76px}
+.fside .lab{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 10px}
+.fside a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);margin-bottom:2px}
+.fside a:hover{background:#FAFAF9}
+.fside a.on{background:var(--bg);font-weight:600}
+.fside a span.c{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.fside a .nd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+.fside .newf{border:1px dashed var(--line);background:none;width:100%;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted);margin-top:8px}
+.fside .newf:hover{border-color:#cfcfca;color:var(--ink)}
+.ftag{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.picker{position:fixed;inset:0;background:rgba(21,27,31,.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.picker .box{background:#fff;border-radius:12px;padding:22px;width:min(380px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.picker h3{font-family:Poppins,'DM Sans',sans-serif;text-transform:uppercase;margin:0 0 14px;font-size:15px}
+.picker button.fo{display:flex;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.picker button.fo:hover,.picker button.fo.on{border-color:var(--ink)}
+@media (max-width:820px){.fwrap{grid-template-columns:1fr}.fside{position:static;display:flex;gap:4px;overflow-x:auto}.fside .lab,.fside .newf{display:none}.fside a{white-space:nowrap;gap:8px}}
+/* builder */
+.builder{display:grid;grid-template-columns:270px 1fr 340px;height:calc(100vh - 56px)}
+.bcol{overflow-y:auto;border-right:1px solid var(--line);background:var(--panel)}
+.bcol:last-child{border-right:0;border-left:1px solid var(--line)}
+.bhead{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px;position:sticky;top:0;background:var(--panel);z-index:2}
+.bhead b{font-size:13px}
+.qitem{display:flex;align-items:center;gap:8px;margin:0 10px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;font-size:13px}
+.qitem:hover{border-color:#cfc9bc}
+.qitem.on{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage-soft)}
+.qitem .ic{flex:none;width:26px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.qitem .tx{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qitem.drag{opacity:.4}
+.qitem.over{border-top:2px solid var(--sage)}
+.preview-col{background:#ecebe6;display:flex;flex-direction:column}
+.pv-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.pv-bar .url{flex:1;font-size:12px;color:var(--muted);background:var(--bg);border-radius:6px;padding:6px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pv-frame{flex:1;padding:18px;display:flex}
+.pv-frame iframe{flex:1;border:0;border-radius:10px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.pv-frame.mobile{justify-content:center}
+.pv-frame.mobile iframe{flex:none;width:390px}
+.tabs{display:flex;gap:2px;padding:10px 12px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+.tabs button{border:0;background:none;padding:8px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--sage);font-weight:600}
+.panel{padding:16px}
+.panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:18px 0 10px;font-weight:600}
+.panel h3:first-child{margin-top:4px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.switch{position:relative;width:36px;height:20px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#d7d2c7;border-radius:20px;transition:.2s;cursor:pointer}
+.switch i:before{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+i{background:var(--sage)}
+.switch input:checked+i:before{transform:translateX(16px)}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.colors label{display:flex;align-items:center;gap:8px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.colors input[type=color]{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer}
+.save-state{font-size:12px;color:var(--muted)}
+.save-state.dirty{color:#a26b00}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.addmenu{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;margin:0 10px 10px;background:#fbfaf7}
+.addmenu button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;cursor:pointer;font-size:12px;text-align:left}
+.addmenu button:hover{border-color:var(--sage)}
+.addmenu .ic{width:20px;height:18px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+/* responses */
+.resp{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 56px - 64px)}
+.resp-list{overflow-y:auto;border-right:1px solid var(--line);background:var(--panel)}
+.ritem{padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.ritem:hover{background:#fbfaf7}
+.ritem.on{background:var(--sage-soft)}
+.ritem .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:6px;flex:none}
+.ritem.read .dot{background:transparent}
+.ritem .nm{font-weight:600}
+.ritem.read .nm{font-weight:500}
+.ritem .dt{font-size:12px;color:var(--muted);margin-top:2px}
+.resp-detail{overflow-y:auto;padding:26px 32px;background:var(--bg)}
+.qa{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.qa .q{font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.qa .a{font-size:15px;white-space:pre-wrap;line-height:1.5;word-break:break-word}
+.qa .a.none{color:#aaa}
+.subbar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);height:64px}
+.subbar h2{font-family:Poppins,'DM Sans',sans-serif;text-transform:uppercase;font-size:16px;margin:0;font-weight:700;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.seg{display:inline-flex;background:var(--bg);border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.qitem .cond{display:inline-block;margin-left:6px;font-size:10.5px;padding:1px 6px;border-radius:9px;background:#f3ece4;color:#8a6a45;vertical-align:1px}
+.secsty{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 8px}
+.secsty .seg button{padding:4px 9px;font-size:12px}
+.secsty .ib{border:1px solid var(--line);background:#fff;border-radius:7px;min-width:30px;height:28px;padding:0 8px;cursor:pointer;font-size:13px;color:var(--ink)}
+.secsty .ib.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secsty .ib.accent{font-size:12px}
+.secsty input[type=color]{width:30px;height:28px;border:1px solid var(--line);border-radius:7px;padding:2px;background:#fff;cursor:pointer}
+.secsample{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a85;font-weight:500;margin:0 0 6px;min-height:14px}
+.secall{font-size:12px;margin-bottom:14px}
+.sum-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.sum-card .q{font-weight:600;margin-bottom:10px}
+.barrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.barrow .b{height:10px;border-radius:5px;background:var(--sage-soft);overflow:hidden}
+.barrow .b i{display:block;height:100%;background:var(--ink)}
+@media (max-width:980px){.builder{grid-template-columns:220px 1fr}.builder .bcol:last-child{position:fixed;right:0;top:56px;bottom:0;width:340px;z-index:15;box-shadow:-8px 0 30px rgba(0,0,0,.08)}.resp{grid-template-columns:1fr}.resp-detail{display:none}.resp.detail .resp-list{display:none}.resp.detail .resp-detail{display:block}}
+@media (max-width:700px){table.list .hide-m{display:none}.top nav a{padding:7px 8px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const TYPES = {
+  welcome:{label:'Welcome screen',c:'#7d8c84',ic:'W'}, statement:{label:'Statement',c:'#a8957a',ic:'“'},
+  short:{label:'Short text',c:'#4f7cac',ic:'Aa'}, long:{label:'Long text',c:'#4f7cac',ic:'¶'},
+  email:{label:'Email',c:'#3f8f8a',ic:'@'}, phone:{label:'Phone number',c:'#3f8f8a',ic:'☎'}, number:{label:'Number',c:'#3f8f8a',ic:'#'},
+  url:{label:'Website',c:'#3f8f8a',ic:'🔗'}, date:{label:'Date',c:'#3f8f8a',ic:'D'},
+  choice:{label:'Multiple choice',c:'#8b5fa8',ic:'☰'}, scale:{label:'Opinion scale',c:'#c07a3f',ic:'⋯'}, rating:{label:'Rating',c:'#c07a3f',ic:'★'},
+  file:{label:'File upload',c:'#5f7468',ic:'⇪'}, contact:{label:'Contact info',c:'#3f8f8a',ic:'👤'}, address:{label:'Address',c:'#3f8f8a',ic:'⌂'},
+  end:{label:'End screen',c:'#7d8c84',ic:'✓'}, redirect:{label:'Redirect to URL',c:'#7d8c84',ic:'↗'}
+};
+const ADDABLE = ['short','long','choice','email','phone','number','url','date','scale','rating','file','contact','address','statement','welcome','end','redirect'];
+const CONTACT = {first_name:'First name',last_name:'Last name',email:'Email',phone:'Phone number',company:'Company'};
+const ADDRESS = {address_line_1:'Address',address_line_2:'Address line 2',city:'City / Town',region:'State / Region / Province',postal_code:'Postcode',country:'Country'};
+const FONTS = ['DM Sans','Karla','Inter','Poppins','Lato','Montserrat','Open Sans','Playfair Display','Instrument Serif','Libre Baskerville','Work Sans','Manrope','Arial','Georgia'];
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip = s => String(s ?? '').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').trim();
+const toText = h => String(h ?? '').replace(/<br\s*\/?>/gi,'\n').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ');
+const RICH_TAGS = 'b|strong|i|em|u|a|ul|ol|li|details|summary|p|h4|div|span|br';
+const toHtml = t => esc(t)
+  .replace(new RegExp('&lt;(\\/?)(' + RICH_TAGS + ')((?:\\s(?:(?!&gt;)[\\s\\S])*?)?)\\s*\\/?&gt;', 'gi'), (m, sl, tag, attrs) => '<' + sl + tag.toLowerCase() + (attrs ? attrs.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&') : '') + '>')
+  .replace(/\n*(<\/?(?:ul|ol|li|details|summary|p|h4|div)(?:\s[^>]*)?>)\n*/gi, '$1')
+  .replace(/\n/g, '<br />');
+// keep only safe formatting: b/i/u, links, lists, details, and colour spans
+function cleanRich(html){
+  const box = document.createElement('div'); box.innerHTML = html || '';
+  const okColor = v => /^(#[0-9a-f]{3,8}|rgba?\([\d\s,.%]+\)|var\(--btn\))$/i.test(String(v).trim());
+  const allowed = new Set(RICH_TAGS.split('|'));
+  const walk = n => {
+    let out = '';
+    for (const c of n.childNodes) {
+      if (c.nodeType === 3) { out += esc(c.nodeValue).replace(/\n/g, '<br>'); continue; }
+      if (c.nodeType !== 1) continue;
+      let tag = c.tagName.toLowerCase(); let attrs = '';
+      if (tag === 'font') { tag = 'span'; if (c.getAttribute('color') && okColor(c.getAttribute('color'))) attrs = ` style="color:${c.getAttribute('color')}"`; }
+      else if (tag === 'strong') tag = 'b'; else if (tag === 'em') tag = 'i';
+      if (tag === 'br') { out += '<br>'; continue; }
+      if (!allowed.has(tag)) { out += walk(c) + (/^(p|div)$/.test(tag) ? '<br>' : ''); continue; }
+      if (tag === 'span' && !attrs) {
+        const st = c.style; const bits = [];
+        if (st.color && okColor(c.getAttribute('style').match(/color:\s*([^;]+)/i)?.[1] || st.color)) bits.push('color:' + (c.getAttribute('style').match(/color:\s*([^;]+)/i)?.[1] || st.color).trim());
+        if (/bold|[6-9]00/.test(st.fontWeight)) bits.push('font-weight:700');
+        if (st.fontStyle === 'italic') bits.push('font-style:italic');
+        if (/underline/.test(st.textDecoration || st.textDecorationLine || '')) bits.push('text-decoration:underline');
+        if (bits.length) attrs = ` style="${bits.join(';')}"`;
+        else if (!c.className) { out += walk(c); continue; }
+      }
+      if (tag === 'a' && /^https?:|^mailto:|^tel:/i.test(c.getAttribute('href') || '')) attrs = ` href="${esc(c.getAttribute('href'))}" target="_blank" rel="noopener"` + (c.getAttribute('style') && /color/.test(c.getAttribute('style')) ? ` style="${esc(c.getAttribute('style'))}"` : '');
+      if (tag === 'details' && c.hasAttribute('open')) attrs = ' open';
+      if (/^(div|span|p|h4|ul|li|details|summary)$/.test(tag) && c.getAttribute('class')) attrs += ` class="${esc(c.getAttribute('class'))}"`;
+      out += `<${tag}${attrs}>${walk(c)}</${tag}>`;
+    }
+    return out;
+  };
+  return walk(box).replace(/(<br>)+$/, '').trim();
+}
+const richField = (k, html, ph) => `<div class="rich-wrap"><button type="button" class="rich-tg" data-rtg="${k}" title="Edit the HTML source">&lt;/&gt; HTML</button><div class="inp rich" contenteditable="true" data-rich="${k}" data-ph="${esc(ph || '')}">${cleanRich(html)}</div><textarea class="inp" data-html="${k}" rows="3" hidden>${esc(toText(html))}</textarea></div>`;
+// one floating format bar shared by every rich field
+function richBar(){
+  let bar = document.getElementById('rtb');
+  if (bar) return bar;
+  bar = document.createElement('div'); bar.id = 'rtb';
+  bar.innerHTML = `<button data-c="bold" title="Bold (Cmd+B)"><b>B</b></button><button data-c="italic" title="Italic (Cmd+I)"><i style="font-family:Georgia,serif">I</i></button><button data-c="underline" title="Underline (Cmd+U)"><u>U</u></button><span class="sep"></span><button data-col="accent" title="Accent colour"><span class="dot" style="background:var(--accent)"></span></button><button data-col="#27272C" title="Dark"><span class="dot" style="background:#27272C"></span></button><button data-col="#8a8a85" title="Grey"><span class="dot" style="background:#8a8a85"></span></button><button data-col="pick" title="Any colour"><span class="dot" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></span></button><input type="color" id="rtbcol"><span class="sep"></span><button data-c="removeFormat" title="Clear formatting">Tx</button>`;
+  document.body.appendChild(bar);
+  bar.addEventListener('mousedown', e => { if (e.target.id !== 'rtbcol') e.preventDefault(); }); // keep the text selected
+  let saved = null;
+  const sel = () => window.getSelection();
+  const fire = () => { const ed = richBar.ed; if (ed) ed.dispatchEvent(new Event('input', { bubbles: true })); };
+  const colour = c => { document.execCommand('styleWithCSS', false, true); document.execCommand('foreColor', false, c); document.execCommand('styleWithCSS', false, false); fire(); };
+  bar.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { document.execCommand(b.dataset.c); fire(); richBar.place(); });
+  bar.querySelectorAll('[data-col]').forEach(b => b.onclick = () => {
+    const v = b.dataset.col;
+    if (v === 'pick') { saved = sel().rangeCount ? sel().getRangeAt(0).cloneRange() : null; const inp = $('#rtbcol'); inp.value = richBar.accent || '#D2402F'; inp.click(); return; }
+    colour(v === 'accent' ? (richBar.accent || '#D2402F') : v);
+  });
+  $('#rtbcol').addEventListener('input', e => { if (saved) { richBar.ed?.focus(); const s = sel(); s.removeAllRanges(); s.addRange(saved); } colour(e.target.value); });
+  richBar.place = () => {
+    const s = sel(); const ed = richBar.ed;
+    if (!ed || !s.rangeCount || s.isCollapsed || !ed.contains(s.anchorNode)) { bar.classList.remove('on'); return; }
+    const r = s.getRangeAt(0).getBoundingClientRect(); if (!r.width && !r.height) { bar.classList.remove('on'); return; }
+    bar.classList.add('on');
+    ['bold', 'italic', 'underline'].forEach(c => bar.querySelector(`[data-c="${c}"]`).classList.toggle('on', document.queryCommandState(c)));
+    const w = bar.offsetWidth, h = bar.offsetHeight;
+    bar.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    bar.style.top = Math.max(8, r.top - h - 10) + 'px';
+  };
+  document.addEventListener('selectionchange', () => richBar.place());
+  window.addEventListener('scroll', () => richBar.place(), true);
+  return bar;
+}
+function bindRich(root, it, after, accent){
+  richBar();
+  richBar.accent = accent || '#D2402F';
+  $$('[data-rich]', root).forEach(ed => {
+    const k = ed.dataset.rich; const src = $(`[data-html="${k}"]`, root);
+    ed.addEventListener('focus', () => { richBar.ed = ed; });
+    ed.addEventListener('input', () => { it[k] = cleanRich(ed.innerHTML); if (!strip(it[k])) it[k] = ''; src.value = toText(it[k]); after && after(); });
+    ed.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.execCommand('insertLineBreak'); }
+      if ((e.metaKey || e.ctrlKey) && /^[biu]$/i.test(e.key)) { setTimeout(() => { ed.dispatchEvent(new Event('input')); richBar.place(); }, 0); }
+    });
+    ed.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+    ed.addEventListener('dblclick', () => setTimeout(() => richBar.place(), 0));
+    ed.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.closest('#rtb')) $('#rtb').classList.remove('on'); }, 150));
+  });
+  $$('[data-rtg]', root).forEach(b => b.onclick = () => {
+    const k = b.dataset.rtg; const ed = $(`[data-rich="${k}"]`, root); const src = $(`[data-html="${k}"]`, root);
+    const toSrc = !ed.hidden;
+    if (!toSrc) ed.innerHTML = cleanRich(it[k]);
+    ed.hidden = toSrc; src.hidden = !toSrc; b.innerHTML = toSrc ? 'Formatted view' : '&lt;/&gt; HTML';
+  });
+}
+// search helpers: highlight the words that matched, and a list of matching responses
+const hlTerms = (text, terms) => { let h = esc(text); for (const t of terms) { if (!t) continue; h = h.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); } return h; };
+const searchHits = (results, terms, opts = {}) => results.map(r => `<a class="shit" href="#/forms/${esc(r.formId)}/responses/${encodeURIComponent(r.key)}">
+  <div class="shh"><b>${esc(r.who || 'Anonymous')}</b>${opts.noForm ? '' : `<span>${esc(r.form)}</span>`}<span>${fmtDate(r.t)}</span>${r.partial ? '<span class="pt">Partial</span>' : ''}</div>
+  ${r.hits.map(h => `<div class="shq">${esc(h.q || 'Answer')}</div><div class="sht">${hlTerms(h.text, terms)}</div>`).join('')}</a>`).join('');
+const fmtDate = t => t ? new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}) : '—';
+const ago = t => { if(!t) return '—'; const s=(Date.now()-t)/1000; if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago'; if(s<86400*7) return Math.floor(s/86400)+'d ago'; return new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}); };
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+async function api(path, opts={}){
+  const r = await fetch(path, { ...opts, headers: { 'content-type':'application/json', ...(opts.headers||{}) }, body: opts.body && typeof opts.body !== 'string' && !(opts.body instanceof Blob) ? JSON.stringify(opts.body) : opts.body });
+  if (r.status === 401 && !path.includes('login')) { location.hash = '#/login'; throw new Error('auth'); }
+  const j = await r.json().catch(()=>({ok:false,error:'Bad response'}));
+  if (!j.ok && !opts.soft) throw new Error(j.error || 'Request failed');
+  return j;
+}
+let ORIGIN = location.origin;
+const formUrl = f => ORIGIN + '/f/' + f.slug;
+async function copy(t){ try { await navigator.clipboard.writeText(t); toast('Link copied'); } catch { prompt('Copy this link', t); } }
+
+const app = $('#app');
+function topbar(on){
+  return `<div class="top"><a class="brand" href="#/"><i></i>Forms</a><nav><a href="#/" class="${on==='forms'?'on':''}">Forms</a><a href="#/people" class="${on==='people'?'on':''}">People</a><a href="#/settings" class="${on==='settings'?'on':''}">Settings</a></nav><span class="sp"></span><button class="btn ghost sm" onclick="logout()">Log out</button></div>`;
+}
+async function logout(){ await fetch('/admin/logout'); location.hash = '#/login'; }
+
+// ---------- router ----------
+let leaveGuard = null;
+window.addEventListener('hashchange', route);
+window.addEventListener('beforeunload', e => { if (leaveGuard && leaveGuard()) { e.preventDefault(); e.returnValue = ''; } });
+async function route(){
+  const h = location.hash.replace(/^#/, '') || '/';
+  if (leaveGuard && leaveGuard() && !confirm('You have unsaved changes. Leave without saving?')) { history.replaceState(null,'',route.last); return; }
+  leaveGuard = null; route.last = location.hash; route.n = (route.n || 0) + 1;
+  let m;
+  if (h === '/login') return viewLogin();
+  try {
+    if (h === '/' || h === '/bin') return await viewForms(h === '/bin');
+    if ((m = h.match(/^\/folder\/(.*)$/))) return await viewForms(false, decodeURIComponent(m[1]));
+    if (h === '/settings') return await viewSettings();
+    if (h === '/people') return await viewPeople();
+    if ((m = h.match(/^\/people\/(\w+)$/))) return await viewPerson(m[1]);
+    if ((m = h.match(/^\/forms\/(\w+)\/edit$/))) return await viewBuilder(m[1]);
+    if ((m = h.match(/^\/forms\/(\w+)\/(responses|summary)(?:\/(.+))?$/))) return await viewResponses(m[1], m[2], m[3] ? decodeURIComponent(m[3]) : null);
+    location.hash = '#/';
+  } catch (e) { if (e.message !== 'auth') { app.innerHTML = topbar() + `<div class="wrap"><div class="card empty">${esc(e.message)}</div></div>`; } }
+}
+
+function viewLogin(){
+  app.innerHTML = `<div class="card login"><a class="brand" style="margin-bottom:22px;display:flex"><i></i>Forms</a><h1>Log in</h1><form id="lf"><label class="f"><span>Password</span><input class="inp" type="password" id="pw" autofocus autocomplete="current-password"></label><button class="btn pri" style="width:100%;justify-content:center">Log in</button><div id="le" style="color:var(--danger);margin-top:10px"></div></form></div>`;
+  $('#lf').onsubmit = async e => { e.preventDefault(); const r = await api('/admin/login', { method:'POST', body:{ password: $('#pw').value }, soft:true }); if (r.ok) { location.hash = '#/'; } else $('#le').textContent = r.error; };
+}
+
+// ---------- forms list ----------
+let FORMS_CACHE = null, ACT_CACHE = null;
+function activityHtml(a){
+  const row = r => `<li class="${r.r ? 'read' : ''}" data-f="${r.formId}" data-k="${esc(r.key)}"><span class="dot"></span><span class="who">${esc(r.n || r.e || 'Anonymous')}</span>${r.p ? '<span class="tg" style="color:var(--accent);border-color:#f0c9c3">Partial</span>' : ''}<span class="fm">${esc(r.form)}</span>${r.folder ? `<span class="tg">${esc(r.folder)}</span>` : ''}<span class="tm">${ago(r.t)}</span>${r.p ? `<button class="xdel" data-del="${esc(r.key)}" title="Delete this partial response">Delete</button>` : ''}</li>`;
+  return `<div class="act">
+    <div class="pnl"><div class="ph"><h3>Latest responses</h3><span class="cnt">${a.recent.length ? 'last ' + a.recent.length : ''}</span><span class="sp"></span>${a.partials ? `<button class="btn sm ghost" id="delparts">Delete all partials (${a.partials})</button>` : ''}${a.unread ? `<button class="btn sm ghost" id="markall">Mark all as read</button>` : ''}</div>
+      ${a.recent.length ? `<div class="feedwrap"><ul class="feed">${a.recent.map(row).join('')}</ul></div>` : '<div class="hint">No responses yet.</div>'}</div>
+    <div class="pnl"><div class="tiles"><div class="tile ${a.unread ? 'hot' : ''}"><div class="v">${a.unread}</div><div class="k">Unread</div></div><div class="tile"><div class="v">${a.today}</div><div class="k">Today</div></div><div class="tile"><div class="v">${a.week}</div><div class="k">7 days</div></div></div>
+      <div class="ph"><h3>Newest forms</h3></div><div class="newf">${a.newest.map(f => `<a href="#/forms/${f.id}/edit"><span class="nm">${esc(f.name)}</span><span class="tm">${ago(f.t)}</span></a>`).join('')}</div></div>
+  </div>`;
+}
+function bindActivity(){
+  $$('#act .feed li').forEach(li => li.onclick = () => { location.hash = '#/forms/' + li.dataset.f + '/responses/' + encodeURIComponent(li.dataset.k); });
+  $$('#act .xdel').forEach(b => b.onclick = async ev => {
+    ev.stopPropagation();
+    const li = b.closest('li'); const who = li.querySelector('.who').textContent; const fm = li.querySelector('.fm').textContent;
+    if (!confirm('Are you sure you want to delete this partial response?\n\n' + who + ' · ' + fm + '\n\nIt moves to the recycle bin. If they come back and finish the form, it returns as a full response.')) return;
+    b.disabled = true;
+    try { await api('/admin/api/responses/' + encodeURIComponent(b.dataset.del) + '/delete', { method:'POST' }); }
+    catch (e) { b.disabled = false; return alert(e.message); }
+    li.remove(); invalidate(); toast('Partial deleted');
+    if (ACT_CACHE) { ACT_CACHE.recent = ACT_CACHE.recent.filter(r => r.key !== b.dataset.del); ACT_CACHE.partials = Math.max(0, (ACT_CACHE.partials || 1) - 1); const d = $('#delparts'); if (d) { if (ACT_CACHE.partials) d.textContent = 'Delete all partials (' + ACT_CACHE.partials + ')'; else d.remove(); } }
+    loadActivity();
+  });
+  const dp = $('#delparts'); if (dp) dp.onclick = async () => {
+    const n = (ACT_CACHE && ACT_CACHE.partials) || 0;
+    if (!confirm('Are you sure you want to delete all ' + n + ' partial responses across every form?\n\nThey move to the recycle bin. Completed responses are not touched.')) return;
+    dp.disabled = true;
+    try { const r = await api('/admin/api/partials/delete', { method:'POST' }); toast(r.deleted + ' partial' + (r.deleted === 1 ? '' : 's') + ' deleted'); }
+    catch (e) { dp.disabled = false; return alert(e.message); }
+    invalidate(); ACT_CACHE = null; viewForms(false, undefined);
+  };
+  const m = $('#markall'); if (m) m.onclick = async () => { if (!confirm('Mark every response as read?')) return; await api('/admin/api/mark-all-read', { method:'POST' }); invalidate(); ACT_CACHE = null; toast('All caught up'); viewForms(false, undefined); };
+}
+async function loadActivity(){
+  try {
+    const a = await api('/admin/api/activity');
+    const sig = JSON.stringify(a);
+    if (ACT_CACHE && JSON.stringify(ACT_CACHE) === sig) return;
+    ACT_CACHE = a;
+    const el = $('#act'); if (el) { el.innerHTML = activityHtml(a); bindActivity(); }
+  } catch (e) {}
+}
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+async function viewForms(bin, folder){
+  const myNav = route.n;
+  const render = (forms, folders) => drawBoard(forms, folders, bin, folder);
+  if (FORMS_CACHE) render(FORMS_CACHE.forms, FORMS_CACHE.folders);
+  else app.innerHTML = topbar('forms') + `<div class="wrap"><div class="card empty">Loading…</div></div>`;
+  const [{ forms, origin }, { folders }] = await Promise.all([api('/admin/api/forms'), api('/admin/api/folders')]); ORIGIN = origin || ORIGIN;
+  const fresh = JSON.stringify([forms, folders]);
+  const stillHere = myNav === route.n;
+  if (!FORMS_CACHE || FORMS_CACHE.sig !== fresh) { FORMS_CACHE = { forms, folders, sig: fresh }; if (stillHere) render(forms, folders); }
+}
+function invalidate(){ FORMS_CACHE = null; ACT_CACHE = null; }
+
+function drawBoard(forms, folders, bin, folder){
+  const live = forms.filter(f => !f.deleted);
+  const order = [...folders]; live.forEach(f => { if (f.folder && !order.includes(f.folder)) order.push(f.folder); });
+  const binList = forms.filter(f => f.deleted);
+  const q = (drawBoard.q || '').toLowerCase();
+  const match = f => !q || f.name.toLowerCase().includes(q) || (f.folder || '').toLowerCase().includes(q);
+  const unread = arr => arr.reduce((a, f) => a + (f.unread || 0), 0);
+  const collapsed = store.get('sosf:collapsed', { Archive: true });
+  const openClosed = store.get('sosf:openClosed', {});
+
+  const card = f => `<div class="fc" data-id="${f.id}" draggable="${bin ? 'false' : 'true'}">
+      <div class="t" ${bin ? '' : `data-rename="${f.id}" title="Click to rename"`}>${esc(f.name)}</div>
+      <div class="stats"><span class="big">${f.responses}</span><span class="lbl">response${f.responses === 1 ? '' : 's'}${f.partials ? ` · ${f.partials} partial` : ''}</span>${f.unread ? `<span class="badge">${f.unread} new</span><button class="markread" data-mread="${f.id}" title="Mark this form's responses as read">✓ Mark read</button>` : ''}${f.closed ? '<span class="pill closed" style="margin-left:auto">Closed</span>' : f.status === 'draft' ? '<span class="pill draft" style="margin-left:auto">Draft</span>' : ''}</div>
+      <div class="ft" onclick="event.stopPropagation()"><span class="when" title="${f.questions} question${f.questions === 1 ? '' : 's'}${f.source === 'typeform' ? ' · from Typeform' : ''}">${f.last ? 'Last ' + ago(f.last) : f.questions + ' question' + (f.questions === 1 ? '' : 's')}</span><span class="sp"></span>
+      ${bin ? `<button class="btn sm" data-restore="${f.id}">Restore</button>` : `${f.closed ? '' : `<button class="btn sm" data-copy="${f.id}">Copy link</button>`}<a class="btn sm" href="#/forms/${f.id}/edit">Edit</a><span class="menu"><button class="btn sm ghost" data-menu>•••</button><div class="menu-pop"><button data-open="${f.id}">Open form</button><button data-shift="${f.id}" data-dir="-1">Move earlier</button><button data-shift="${f.id}" data-dir="1">Move later</button><button data-move="${f.id}">Move to folder</button><button data-dup="${f.id}">Duplicate</button><a href="/admin/api/forms/${f.id}/csv"><button>Download CSV</button></a><button data-del="${f.id}" style="color:var(--danger)">Move to recycle bin</button></div></span>`}</div></div>`;
+
+  const section = (name, label, arr) => {
+    const vis = arr.filter(match);
+    if (q && !vis.length) return '';
+    const byPos = (a, b) => ((a.pos == null) - (b.pos == null)) || ((a.pos ?? 0) - (b.pos ?? 0)) || ((b.createdAt || 0) - (a.createdAt || 0));
+    vis.sort(byPos);
+    const active = vis.filter(f => !f.closed), closed = vis.filter(f => f.closed);
+    const isCol = q ? false : folder != null ? false : !!collapsed[label];
+    const showClosed = q ? true : !!openClosed[label];
+    return `<section class="sec ${isCol ? 'col' : ''}" data-sec="${esc(label)}" id="sec-${esc(label).replace(/[^\w]/g, '-')}">
+      <div class="sec-h" data-drop="${esc(name)}"><h2>${esc(label)}</h2><span class="c">${arr.length} form${arr.length === 1 ? '' : 's'}</span>${unread(arr) ? `<span class="badge">${unread(arr)} new</span><button class="markread" data-mreadsec="${esc(arr.filter(f => f.unread).map(f => f.id).join(','))}" title="Mark this category as read">✓ Mark read</button>` : ''}${folder == null && name ? `<span class="mvs"><button class="mv" data-fmv="${esc(name)}" data-dir="-1" title="Move category up" ${order.indexOf(name) === 0 ? 'disabled' : ''}>▲</button><button class="mv" data-fmv="${esc(name)}" data-dir="1" title="Move category down" ${order.indexOf(name) === order.length - 1 ? 'disabled' : ''}>▼</button></span>` : '<span class="mvs"></span>'}<span class="car">▾</span></div>
+      <div class="sec-b">${active.length ? `<div class="grid">${active.map(card).join('')}</div>` : (closed.length ? '' : '<div class="empty-sec">Nothing here yet. Drag a form onto this heading to move it in.</div>')}
+      ${closed.length ? `<button class="closed-t" data-closed="${esc(label)}">${showClosed ? '▾' : '▸'} Closed forms (${closed.length})</button>${showClosed ? `<div class="closed-g grid">${closed.map(card).join('')}</div>` : ''}` : ''}</div></section>`;
+  };
+
+  let body;
+  if (bin) body = `<div class="grid">${binList.map(card).join('') || '<div class="empty">Nothing in the recycle bin.</div>'}</div>`;
+  else {
+    const names = folder != null ? [folder] : [...order, ...(live.some(f => !f.folder) ? [''] : [])];
+    body = names.map(n => section(n, n || 'Unsorted', live.filter(f => (f.folder || '') === n))).join('') || '<div class="card empty">No forms match.</div>';
+  }
+  const total = live.length, nNew = unread(live);
+  const chips = bin ? '' : `<div class="chips">${order.map(n => { const a = live.filter(f => f.folder === n); return `<button class="chip" data-jump="${esc(n)}">${esc(n)} <span class="c">${a.length}</span>${unread(a) ? '<span class="nd"></span>' : ''}</button>`; }).join('')}${binList.length ? `<a class="chip" href="#/bin" style="text-decoration:none">Recycle bin <span class="c">${binList.length}</span></a>` : ''}<button class="chip" id="newf">+ New folder</button></div>`;
+  const title = bin ? 'Recycle bin' : folder != null ? (folder || 'Unsorted') : 'Forms';
+  const sub = bin ? 'Deleted forms live here until you restore them. Their responses are kept.' : `${total} forms · ${order.length} categories${nNew ? ' · ' + nNew + ' new response' + (nNew === 1 ? '' : 's') : ''}`;
+  const scrollY = window.scrollY;
+  app.innerHTML = topbar('forms') + `<div class="wrap" style="max-width:1240px">
+    <div class="board-head"><div>${bin || folder != null ? '<a href="#/" class="hint" style="text-decoration:none">← All forms</a>' : ''}<h1>${esc(title)}</h1><p class="sub" style="margin:0">${sub}</p></div>
+    <div class="board-tools">${bin ? '' : `<input class="inp" id="q" placeholder="Search forms and every answer" value="${esc(drawBoard.q || '')}">`}${folder ? '<button class="btn ghost sm" id="renf">Rename folder</button>' : ''}${!bin && nNew ? `<button class="markread lg" id="mreadall">✓ Mark ${nNew} as read</button>` : ''}${bin ? '' : '<button class="btn pri" id="new">+ New form</button>'}</div></div>
+    ${bin || folder != null || drawBoard.q ? '' : '<div id="act">' + (ACT_CACHE ? activityHtml(ACT_CACHE) : '') + '</div>'}${chips}${body}</div>`;
+  window.scrollTo(0, scrollY);
+  if ($('#act')) { bindActivity(); loadActivity(); }
+
+  const byId = Object.fromEntries(forms.map(f => [f.id, f]));
+  const reload = () => { invalidate(); viewForms(bin, folder); };
+  const markRead = async (ids, label) => {
+    const body = ids ? { formIds: ids } : {};
+    const r = await api('/admin/api/mark-all-read', { method:'POST', body: JSON.stringify(body) });
+    for (const f of forms) if (!ids || ids.includes(f.id)) f.unread = 0;
+    invalidate(); ACT_CACHE = null; drawBoard(forms, folders, bin, folder); toast(label + ' · ' + r.updated + ' marked read');
+  };
+  $$('[data-mread]').forEach(b => b.onclick = ev => { ev.stopPropagation(); markRead([b.dataset.mread], byId[b.dataset.mread].name); });
+  $$('[data-mreadsec]').forEach(b => b.onclick = ev => { ev.stopPropagation(); markRead(b.dataset.mreadsec.split(','), 'Category'); });
+  if ($('#mreadall')) $('#mreadall').onclick = () => markRead(folder != null ? live.filter(f => f.folder === folder && f.unread).map(f => f.id) : null, 'All caught up');
+  $$('.fc').forEach(c => c.onclick = () => { if (!bin && !c.querySelector('[contenteditable=true]')) location.hash = '#/forms/' + c.dataset.id + '/responses'; });
+  // click a form's name to rename it in place
+  $$('[data-rename]').forEach(t => t.onclick = e => {
+    e.stopPropagation();
+    if (t.isContentEditable) return;
+    const f = byId[t.dataset.rename], card = t.closest('.fc'), before = f.name;
+    card.draggable = false; t.contentEditable = 'true'; t.focus();
+    const r = document.createRange(); r.selectNodeContents(t); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    let done = false;
+    const finish = async (save) => {
+      if (done) return; done = true;
+      t.contentEditable = 'false'; card.draggable = true;
+      const name = t.textContent.replace(/\s+/g, ' ').trim();
+      if (!save || !name || name === before) { t.textContent = before; return; }
+      f.name = name; t.textContent = name;
+      try { await api('/admin/api/forms/' + f.id + '/rename', { method:'POST', body:{ name } }); invalidate(); toast('Renamed'); }
+      catch (err) { f.name = before; t.textContent = before; alert(err.message); }
+    };
+    t.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } };
+    t.onblur = () => finish(true);
+    t.onpaste = ev => { ev.preventDefault(); document.execCommand('insertText', false, (ev.clipboardData.getData('text/plain') || '').replace(/\s+/g, ' ')); };
+  });
+  $$('[data-copy]').forEach(b => b.onclick = () => copy(formUrl(byId[b.dataset.copy])));
+  $$('[data-open]').forEach(b => b.onclick = () => window.open(formUrl(byId[b.dataset.open]), '_blank'));
+  $$('[data-menu]').forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.parentElement; const was = m.classList.contains('open'); $$('.menu.open').forEach(x => x.classList.remove('open')); if (!was) m.classList.add('open'); });
+  document.onclick = () => $$('.menu.open').forEach(x => x.classList.remove('open'));
+  $$('[data-dup]').forEach(b => b.onclick = async () => { const r = await api('/admin/api/forms', { method:'POST', body:{ from: b.dataset.dup } }); invalidate(); location.hash = '#/forms/' + r.form.id + '/edit'; });
+  $$('[data-del]').forEach(b => b.onclick = async () => {
+    const f = byId[b.dataset.del]; if (!confirm('Move "' + f.name + '" to the recycle bin? Its link stops working. Responses are kept and you can restore it any time.')) return;
+    f.deleted = true; FORMS_CACHE && (FORMS_CACHE.sig = ''); drawBoard(forms, folders, bin, folder); toast('Moved to recycle bin');
+    api('/admin/api/forms/' + f.id, { method:'DELETE' }).catch(e => { f.deleted = false; drawBoard(forms, folders, bin, folder); alert(e.message); });
+  });
+  $$('[data-restore]').forEach(b => b.onclick = async () => { const f = byId[b.dataset.restore]; f.deleted = false; drawBoard(forms, folders, bin, folder); toast('Restored'); api('/admin/api/forms/' + f.id + '/restore', { method:'POST' }).then(() => invalidate()); });
+  $$('[data-move]').forEach(b => b.onclick = () => pickFolder(byId[b.dataset.move], order, reload));
+  $$('.sec-h').forEach(h => {
+    h.onclick = () => { const sec = h.parentElement; const k = sec.dataset.sec; sec.classList.toggle('col'); collapsed[k] = sec.classList.contains('col'); store.set('sosf:collapsed', collapsed); };
+    h.ondragover = e => { e.preventDefault(); h.classList.add('drop'); };
+    h.ondragleave = () => h.classList.remove('drop');
+    h.ondrop = async e => { e.preventDefault(); h.classList.remove('drop'); const id = e.dataTransfer.getData('text/plain'); const f = byId[id]; const to = h.dataset.drop; if (!f || (f.folder || '') === to) return; f.folder = to; drawBoard(forms, folders, bin, folder); toast('Moved to ' + (to || 'Unsorted')); await api('/admin/api/forms/' + id + '/folder', { method:'POST', body:{ folder: to } }); invalidate(); };
+  });
+  // ordering: the current order of a category, as the page shows it
+  const sectionIds = fname => [...live.filter(f => (f.folder || '') === fname)].sort((a, b) => ((a.pos == null) - (b.pos == null)) || ((a.pos ?? 0) - (b.pos ?? 0)) || ((b.createdAt || 0) - (a.createdAt || 0))).sort((a, b) => (a.closed ? 1 : 0) - (b.closed ? 1 : 0)).map(f => f.id);
+  const saveOrder = async (ids) => { ids.forEach((id, i) => { if (byId[id]) byId[id].pos = i; }); drawBoard(forms, folders, bin, folder); await api('/admin/api/reorder', { method:'POST', body:{ ids } }); invalidate(); };
+  let dragId = null;
+  $$('.fc[draggable=true]').forEach(c => {
+    c.ondragstart = e => { dragId = c.dataset.id; e.dataTransfer.setData('text/plain', c.dataset.id); c.classList.add('dragging'); };
+    c.ondragend = () => { c.classList.remove('dragging'); $$('.fc.ins-before,.fc.ins-after').forEach(x => x.classList.remove('ins-before', 'ins-after')); };
+    c.ondragover = e => { if (!dragId || dragId === c.dataset.id) return; e.preventDefault(); const r = c.getBoundingClientRect(); const after = e.clientX > r.left + r.width / 2; $$('.fc.ins-before,.fc.ins-after').forEach(x => x.classList.remove('ins-before', 'ins-after')); c.classList.add(after ? 'ins-after' : 'ins-before'); };
+    c.ondragleave = () => c.classList.remove('ins-before', 'ins-after');
+    c.ondrop = async e => {
+      e.preventDefault(); e.stopPropagation();
+      const after = c.classList.contains('ins-after'); c.classList.remove('ins-before', 'ins-after');
+      const src = byId[dragId], tgt = byId[c.dataset.id]; dragId = null;
+      if (!src || !tgt || src.id === tgt.id) return;
+      const toFolder = tgt.folder || '';
+      if ((src.folder || '') !== toFolder) { src.folder = toFolder; api('/admin/api/forms/' + src.id + '/folder', { method:'POST', body:{ folder: toFolder } }); toast('Moved to ' + (toFolder || 'Unsorted')); }
+      const ids = sectionIds(toFolder).filter(id => id !== src.id);
+      ids.splice(ids.indexOf(tgt.id) + (after ? 1 : 0), 0, src.id);
+      await saveOrder(ids);
+    };
+  });
+  $$('[data-shift]').forEach(b => b.onclick = async () => {
+    const f = byId[b.dataset.shift]; const ids = sectionIds(f.folder || ''); const i = ids.indexOf(f.id); const j = i + Number(b.dataset.dir);
+    if (j < 0 || j >= ids.length) return toast(j < 0 ? 'Already first' : 'Already last');
+    [ids[i], ids[j]] = [ids[j], ids[i]]; await saveOrder(ids);
+  });
+  $$('[data-fmv]').forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    const n = b.dataset.fmv, i = order.indexOf(n), j = i + Number(b.dataset.dir);
+    if (j < 0 || j >= order.length) return;
+    const next = [...order]; [next[i], next[j]] = [next[j], next[i]];
+    folders.splice(0, folders.length, ...next); drawBoard(forms, folders, bin, folder);
+    await api('/admin/api/folders', { method:'PUT', body:{ folders: next } }); invalidate();
+  });
+  $$('[data-closed]').forEach(b => b.onclick = () => { openClosed[b.dataset.closed] = !openClosed[b.dataset.closed]; store.set('sosf:openClosed', openClosed); drawBoard(forms, folders, bin, folder); });
+  $$('[data-jump]').forEach(b => b.onclick = () => { const k = b.dataset.jump; if (collapsed[k]) { collapsed[k] = false; store.set('sosf:collapsed', collapsed); drawBoard(forms, folders, bin, folder); } const el = document.getElementById('sec-' + k.replace(/[^\w]/g, '-')); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); });
+  const qi = $('#q'); if (qi) { qi.oninput = () => { drawBoard.q = qi.value; const pos = qi.selectionStart; drawBoard(forms, folders, bin, folder); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); }; }
+  // answers that match the search, across all forms
+  if (!bin && (drawBoard.q || '').trim().length >= 2) {
+    const box = document.createElement('div'); box.className = 'sres'; box.innerHTML = '<h3>Searching answers…</h3>';
+    const anchor = app.querySelector('.wrap > .chips') || app.querySelector('.board-head'); if (anchor) anchor.insertAdjacentElement('afterend', box); else app.querySelector('.wrap').appendChild(box);
+    box.style.marginBottom = '26px';
+    clearTimeout(drawBoard.st); const q0 = drawBoard.q;
+    drawBoard.st = setTimeout(async () => {
+      const r = await api('/admin/api/search?q=' + encodeURIComponent(q0)); if (drawBoard.q !== q0 || !box.isConnected) return;
+      box.innerHTML = `<h3>Found in ${r.results.length}${r.results.length === 100 ? '+' : ''} response${r.results.length === 1 ? '' : 's'}</h3>` + (r.results.length ? `<div class="card" style="padding:0">${searchHits(r.results, r.terms)}</div>` : '<div class="hint">No answers contain that.</div>');
+    }, 250);
+  }
+  const nf = $('#newf'); if (nf) nf.onclick = async () => { const n = (prompt('New folder name') || '').trim(); if (!n) return; if (!order.includes(n)) await api('/admin/api/folders', { method:'PUT', body:{ folders: [...order, n] } }); reload(); };
+  const rf = $('#renf'); if (rf) rf.onclick = async () => { const n = (prompt('Rename folder', folder) || '').trim(); if (!n || n === folder) return; await api('/admin/api/folders/rename', { method:'POST', body:{ from: folder, to: n } }); invalidate(); location.hash = '#/folder/' + encodeURIComponent(n); };
+  const nb = $('#new'); if (nb) nb.onclick = async () => { const name = prompt('Name your form', 'Untitled form'); if (!name) return; const r = await api('/admin/api/forms', { method:'POST', body:{ name, folder: folder || '' } }); invalidate(); location.hash = '#/forms/' + r.form.id + '/edit'; };
+}
+
+function pickFolder(f, folders, done){
+  const el = document.createElement('div'); el.className = 'picker';
+  el.innerHTML = `<div class="box"><h3>Move to folder</h3><div class="hint" style="margin:-8px 0 14px">${esc(f.name)}</div>${folders.map(n => `<button class="fo ${f.folder===n?'on':''}" data-f="${esc(n)}"><span>${esc(n)}</span>${f.folder===n?'<span>✓</span>':''}</button>`).join('')}<button class="fo" data-f=""><span style="color:var(--muted)">No folder</span></button><div class="row" style="margin-top:12px"><input class="inp" id="nfn" placeholder="Or type a new folder name" style="flex:1"><button class="btn" id="nfb">Move</button></div><div style="text-align:right;margin-top:12px"><button class="btn ghost sm" id="pcx">Cancel</button></div></div>`;
+  document.body.appendChild(el);
+  const go = async name => { await api('/admin/api/forms/' + f.id + '/folder', { method:'POST', body:{ folder: name } }); if (name && !folders.includes(name)) await api('/admin/api/folders', { method:'PUT', body:{ folders: [...folders, name] } }); el.remove(); toast(name ? 'Moved to ' + name : 'Removed from folder'); done(); };
+  $$('[data-f]', el).forEach(b => b.onclick = () => go(b.dataset.f));
+  $('#nfb', el).onclick = () => { const n = $('#nfn', el).value.trim(); if (n) go(n); };
+  $('#pcx', el).onclick = () => el.remove(); el.onclick = e => { if (e.target === el) el.remove(); };
+}
+
+// ---------- builder ----------
+async function viewBuilder(id){
+  const { form } = await api('/admin/api/forms/' + id);
+  let F = JSON.parse(JSON.stringify(form)), base = form.version, dirty = false, sel = F.items[0]?.id, tab = 'content', mobile = false;
+  leaveGuard = () => dirty;
+  const setDirty = (v=true) => { dirty = v; const s = $('#ss'); if (s) { s.textContent = v ? 'Unsaved changes' : 'All changes saved'; s.className = 'save-state' + (v ? ' dirty' : ''); } };
+  const cur = () => F.items.find(i => i.id === sel);
+
+  app.innerHTML = `<div class="top"><a class="brand" href="#/"><i></i>Forms</a><span style="color:var(--muted)">/</span><b id="fnm" style="max-width:280px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(F.name)}</b><span class="sp"></span>
+    <span class="save-state" id="ss">All changes saved</span>
+    <a class="btn sm" href="#/forms/${id}/responses">Responses</a><button class="btn sm" id="copyl">Copy link</button><button class="btn sm" id="hist">History</button><button class="btn pri sm" id="save">Save</button></div>
+    <div class="builder"><div class="bcol" id="qcol"></div><div class="preview-col"><div class="pv-bar"><div class="url" id="pvurl"></div><button class="btn sm" id="mob">Mobile</button><a class="btn sm" id="openf" target="_blank">Open ↗</a></div><div class="pv-frame" id="pvf"><iframe id="pv"></iframe></div></div><div class="bcol" id="ecol"></div></div>`;
+  $('#copyl').onclick = () => copy(formUrl(F));
+  $('#mob').onclick = () => { mobile = !mobile; $('#pvf').classList.toggle('mobile', mobile); $('#mob').classList.toggle('pri', mobile); };
+
+  const save = async () => {
+    $('#save').disabled = true;
+    try { const r = await api('/admin/api/forms/' + id, { method:'PUT', body:{ form: F, baseVersion: base } }); base = r.form.version; F.slug = r.form.slug; setDirty(false); invalidate(); toast('Saved'); drawUrl(); }
+    catch (e) { alert(e.message); }
+    $('#save').disabled = false;
+  };
+  $('#save').onclick = save;
+  document.onkeydown = e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } };
+  $('#hist').onclick = async () => {
+    const { versions } = await api('/admin/api/forms/' + id + '/versions');
+    if (!versions.length) return alert('No earlier versions yet. Every save keeps a copy of the previous version.');
+    const pick = prompt('Restore an earlier version. Type its number:\n\n' + versions.slice(0,20).map((v,k) => (k+1) + '. ' + fmtDate(v.t) + ' (v' + v.v + ')').join('\n'));
+    const v = versions[Number(pick) - 1]; if (!v) return;
+    if (!confirm('Restore the version from ' + fmtDate(v.t) + '? Your current version is kept in history too.')) return;
+    await api('/admin/api/versions/' + encodeURIComponent(v.key), { method:'POST' }); dirty = false; toast('Restored'); viewBuilder(id);
+  };
+  const drawUrl = () => { $('#pvurl').textContent = formUrl(F); $('#openf').href = formUrl(F); $('#fnm').textContent = F.name; };
+
+  let pvTimer;
+  const preview = (now) => { clearTimeout(pvTimer); pvTimer = setTimeout(async () => {
+    const r = await fetch('/admin/api/preview', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ form: F, start: sel }) });
+    const h = await r.text(); const fr = $('#pv'); const sc = fr.contentWindow?.document?.querySelector('#stage')?.scrollTop;
+    // keep the cursor in the editor box: if the reloaded preview grabs focus while you are typing, hand it straight back
+    const ae = document.activeElement, typing = ae && ae !== fr && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    if (typing) fr.onload = () => { const back = () => { if (document.activeElement === fr && document.contains(ae)) ae.focus({ preventScroll: true }); }; [0, 80, 200].forEach(t => setTimeout(back, t)); };
+    else fr.onload = null;
+    fr.srcdoc = h;
+  }, now ? 0 : 450); };
+
+  function drawList(){
+    const q = $('#qcol');
+    q.innerHTML = `<div class="bhead"><b>Questions</b><button class="btn sm" id="addq">+ Add</button></div><div id="addm" style="display:none" class="addmenu">${ADDABLE.map(t => `<button data-add="${t}"><span class="ic" style="background:${TYPES[t].c}">${TYPES[t].ic}</span>${TYPES[t].label}</button>`).join('')}</div>
+      <div id="ql">${F.items.map((it, k) => `<div class="qitem ${it.id === sel ? 'on' : ''}" draggable="true" data-id="${it.id}"><span class="ic" style="background:${(TYPES[it.type]||TYPES.short).c}">${(TYPES[it.type]||TYPES.short).ic}</span><span class="tx">${esc(strip(it.title) || TYPES[it.type]?.label)}${it.showIf && it.showIf.q ? `<span class="cond">if ${esc(String(it.showIf.eq).slice(0, 18))}</span>` : ''}</span></div>`).join('')}</div><div style="height:30px"></div>`;
+    $('#addq').onclick = () => { const m = $('#addm'); m.style.display = m.style.display === 'none' ? 'grid' : 'none'; };
+    $$('[data-add]').forEach(b => b.onclick = () => addItem(b.dataset.add));
+    let dragId = null;
+    $$('.qitem').forEach(el => {
+      el.onclick = () => { sel = el.dataset.id; drawList(); drawEditor(); preview(true); };
+      el.ondragstart = e => { dragId = el.dataset.id; el.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; };
+      el.ondragend = () => { el.classList.remove('drag'); $$('.qitem.over').forEach(x => x.classList.remove('over')); };
+      el.ondragover = e => { e.preventDefault(); $$('.qitem.over').forEach(x => x.classList.remove('over')); el.classList.add('over'); };
+      el.ondrop = e => { e.preventDefault(); if (!dragId || dragId === el.dataset.id) return; const from = F.items.findIndex(i => i.id === dragId); const [m] = F.items.splice(from, 1); const to = F.items.findIndex(i => i.id === el.dataset.id); F.items.splice(to, 0, m); setDirty(); drawList(); preview(); };
+    });
+    const on = $('.qitem.on'); if (on && !drawList.scrolled) { on.scrollIntoView({ block:'nearest' }); }
+  }
+  function addItem(type){
+    const it = { id: crypto.randomUUID(), type, title: { welcome:'Welcome', statement:'A short statement', end:'Thank you. Your answers are in.', redirect:'Redirect', contact:'Your details', address:'Your address' }[type] || 'Your question here' };
+    if (type === 'choice') it.options = ['Option 1', 'Option 2'];
+    if (type === 'scale') { it.min = 1; it.max = 10; }
+    if (type === 'rating') it.max = 5;
+    if (type === 'contact') it.fields = Object.keys(CONTACT).slice(0,4).map(k => ({ key:k, label:CONTACT[k], required:false }));
+    if (type === 'address') it.fields = Object.keys(ADDRESS).map(k => ({ key:k, label:ADDRESS[k], required: k !== 'address_line_2' }));
+    if (type === 'welcome') { it.button = 'Start'; F.items.unshift(it); }
+    else if (type === 'end' || type === 'redirect') F.items.push(it);
+    else { const k = F.items.findIndex(i => i.id === sel); const endIdx = F.items.findIndex(i => i.type === 'end' || i.type === 'redirect'); let at = k >= 0 && cur().type !== 'end' && cur().type !== 'redirect' ? k + 1 : (endIdx >= 0 ? endIdx : F.items.length); F.items.splice(at, 0, it); }
+    sel = it.id; setDirty(); drawList(); drawEditor(); preview(true);
+  }
+
+  const sw = (key, label, val, hint='') => `<div class="tog"><div>${label}${hint ? `<div class="hint">${hint}</div>` : ''}</div><label class="switch"><input type="checkbox" data-sw="${key}" ${val ? 'checked' : ''}><i></i></label></div>`;
+
+  // the form's accent colour (button colour), offered first for section labels
+  const accentOf = () => { const c = (F.theme || {}).button || '#D2402F'; return /^#[0-9a-f]{6}$/i.test(c) ? c : '#D2402F'; };
+  function drawEditor(){
+    const e = $('#ecol');
+    e.innerHTML = `<div class="tabs"><button data-tab="content" class="${tab==='content'?'on':''}">Question</button><button data-tab="design" class="${tab==='design'?'on':''}">Design</button><button data-tab="settings" class="${tab==='settings'?'on':''}">Settings</button></div><div class="panel" id="pnl"></div>`;
+    $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; drawEditor(); });
+    const p = $('#pnl');
+    if (tab === 'content') {
+      const it = cur(); if (!it) { p.innerHTML = '<div class="hint">Add a question to get started.</div>'; return; }
+      const isQ = !['welcome','statement','end','redirect'].includes(it.type);
+      let h = `<label class="f"><span>Type</span><select class="inp" id="etype">${Object.keys(TYPES).map(t => `<option value="${t}" ${t===it.type?'selected':''}>${TYPES[t].label}</option>`).join('')}</select></label>`;
+      if (it.type === 'redirect') h += `<label class="f"><span>Send people to this URL after they submit</span><input class="inp" data-k="url" value="${esc(it.url || '')}" placeholder="https://"></label><div class="hint">Use a redirect instead of an end screen, e.g. a booking page.</div>`;
+      else {
+        h += `<div class="f"><span>${it.type==='welcome'?'Title':it.type==='end'?'Message':'Question'}</span>${richField('title', it.title, 'Type your question')}</div>`;
+        h += `<div class="f"><span>Description (optional)</span>${richField('description', it.description, 'Add a description')}</div>`;
+        h += `<div class="hint" style="margin:-8px 0 14px">Double-click a word (or select text) to bold, italicise, underline or colour it. Cmd+B, Cmd+I and Cmd+U work too.</div>`;
+      }
+      if (isQ || it.type === 'statement') {
+        const ss = it.sectionStyle || {};
+        h += `<label class="f"><span>Section label (optional, shows above the question)</span><input class="inp" data-k="section" id="secin" value="${esc(it.section || '')}" placeholder="e.g. Skill"></label>
+          <div class="secsample" id="secsample"></div>
+          <div class="secsty">
+            <button class="ib accent ${ss.color && ss.color.toLowerCase() === accentOf().toLowerCase() ? 'on' : ''}" id="secacc" title="Use this form's accent colour"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${accentOf()};vertical-align:-1px;margin-right:5px"></span>Accent</button>
+            <input type="color" id="seccol" value="${/^#[0-9a-f]{6}$/i.test(ss.color || '') ? ss.color : accentOf()}" title="Pick any colour">
+            <div class="seg">${['regular','bold','thick'].map(w => `<button data-sw8="${w}" class="${(ss.weight || 'regular') === w ? 'on' : ''}">${{regular:'Regular',bold:'Bold',thick:'Thick'}[w]}</button>`).join('')}</div>
+            <button class="ib ${ss.italic ? 'on' : ''}" data-sflag="italic" title="Italic"><i>I</i></button>
+            <button class="ib ${ss.underline ? 'on' : ''}" data-sflag="underline" title="Underline"><u>U</u></button>
+            <button class="ib ${ss.caps !== false ? 'on' : ''}" data-sflag="caps" title="All capitals">AA</button>
+            <div class="seg">${['s','m','l'].map(z => `<button data-ssz="${z}" class="${(ss.size || 's') === z ? 'on' : ''}">${z.toUpperCase()}</button>`).join('')}</div>
+            ${ss.color || ss.weight || ss.italic || ss.underline || ss.caps === false || ss.size ? '<button class="btn sm ghost" id="secreset">Reset</button>' : ''}
+          </div>
+          <button class="btn sm ghost secall" id="secall">Use this style on every section label in this form</button>`;
+      }
+      if (isQ) h += sw('required', 'Required', it.required);
+      if (it.type !== 'welcome') {
+        const k0 = F.items.indexOf(it);
+        const srcQs = F.items.slice(0, k0).filter(x => x.type === 'choice' && (x.options || []).length);
+        const c = it.showIf || {};
+        const srcQ = srcQs.find(x => x.id === c.q);
+        h += `<h3>Show this question</h3><label class="f"><span>Only show it when an earlier answer matches (leave on Always to show it to everyone)</span>
+          <select class="inp" id="sifq"><option value="">Always</option>${srcQs.map(x => `<option value="${x.id}" ${x.id === c.q ? 'selected' : ''}>If "${esc(strip(x.title).slice(0, 60))}" is…</option>`).join('')}</select></label>
+          ${srcQ ? `<label class="f"><span>…this answer</span><select class="inp" id="sifv">${srcQ.options.map(o => `<option ${o === c.eq ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : ''}
+          ${!srcQs.length ? '<div class="hint" style="margin-top:-6px">Add a multiple choice question above this one to use this.</div>' : ''}`;
+      }
+      if (it.type === 'welcome' || it.type === 'statement') h += `<label class="f"><span>Button text</span><input class="inp" data-k="button" value="${esc(it.button || '')}"></label>`;
+      if (it.type === 'choice') {
+        h += `<h3>Choices</h3><label class="f"><span>One per line</span><textarea class="inp" id="opts" rows="${Math.min(12, Math.max(4, (it.options||[]).length + 1))}">${esc((it.options || []).join('\n'))}</textarea></label>`;
+        h += sw('multi', 'Allow multiple answers', it.multi) + sw('other', 'Add an "Other" option', it.other);
+      }
+      if (it.type === 'scale') h += `<h3>Scale</h3><div class="two"><label class="f"><span>From</span><select class="inp" data-n="min">${[0,1].map(v=>`<option ${it.min==v?'selected':''}>${v}</option>`).join('')}</select></label><label class="f"><span>To</span><select class="inp" data-n="max">${[3,4,5,6,7,8,9,10].map(v=>`<option ${it.max==v?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="two"><label class="f"><span>Left label</span><input class="inp" data-k="minLabel" value="${esc(it.minLabel||'')}"></label><label class="f"><span>Right label</span><input class="inp" data-k="maxLabel" value="${esc(it.maxLabel||'')}"></label></div>`;
+      if (it.type === 'number') h += `<label class="f"><span>Symbol before the answer (optional, e.g. $)</span><input class="inp" data-k="prefix" value="${esc(it.prefix || '')}" placeholder="$" maxlength="4"></label>`;
+      if (it.type === 'rating') h += `<label class="f"><span>Number of stars</span><select class="inp" data-n="max">${[3,4,5,6,7,8,9,10].map(v=>`<option ${it.max==v?'selected':''}>${v}</option>`).join('')}</select></label>`;
+      if (it.type === 'contact' || it.type === 'address') {
+        const def = it.type === 'contact' ? CONTACT : ADDRESS;
+        h += `<h3>Fields</h3>` + Object.keys(def).map(k => { const f = (it.fields||[]).find(x => x.key === k); return `<div class="tog"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-fv="${k}" ${f?'checked':''}> ${def[k]}</label><label style="font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center"><input type="checkbox" data-fr="${k}" ${f&&f.required?'checked':''} ${f?'':'disabled'}> required</label></div>`; }).join('');
+      }
+      if (it.type !== 'redirect') {
+        const mUrl = it.media?.url || '';
+        const shared = mUrl ? F.items.filter(x => x.media?.url === mUrl).length : 0;
+        h += `<h3>Image or video</h3>${mUrl && it.media.type !== 'video' ? `<img src="${esc(mUrl)}" alt="" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin-bottom:10px">` : ''}<label class="f"><span>Image URL or YouTube/Vimeo link</span><input class="inp" id="murl" value="${esc(mUrl)}" placeholder="Paste a link or upload"></label><div class="row"><label class="btn sm">${mUrl ? 'Replace' : 'Upload image'}<input type="file" accept="image/*" id="mup" hidden></label>${mUrl ? `<button class="btn sm ghost danger" id="mrm">Remove${shared > 1 ? ' from this question' : ''}</button>` : ''}</div>${shared > 1 ? `<div class="hint" style="margin-top:8px">This ${it.media.type === 'video' ? 'video' : 'image'} is on ${shared} questions.</div><button class="btn sm danger" id="mrmall" style="margin-top:6px">Remove from all ${shared} questions</button>` : ''}`;
+      }
+      h += `<h3>Question</h3><div class="row"><button class="btn sm" id="mvup">↑ Move up</button><button class="btn sm" id="mvdn">↓ Move down</button><button class="btn sm" id="dupq">Duplicate</button><button class="btn sm danger" id="delq">Delete</button></div>`;
+      p.innerHTML = h;
+      $('#etype').onchange = ev => { const t = ev.target.value; it.type = t; if (t==='choice' && !it.options) it.options = ['Option 1','Option 2']; if (t==='scale') { it.min ??= 1; it.max = it.max || 10; } if (t==='rating') it.max = it.max && it.max <= 10 ? it.max : 5; if ((t==='contact'||t==='address') && !it.fields) { const d = t==='contact'?CONTACT:ADDRESS; it.fields = Object.keys(d).map(k=>({key:k,label:d[k],required:false})); } setDirty(); drawList(); drawEditor(); preview(); };
+      $$('[data-html]', p).forEach(x => x.oninput = () => { it[x.dataset.html] = toHtml(x.value); setDirty(); drawListLabel(); preview(); });
+      bindRich(p, it, () => { setDirty(); drawListLabel(); preview(); }, accentOf());
+      $$('[data-k]', p).forEach(x => x.oninput = () => { it[x.dataset.k] = x.value; setDirty(); preview(); });
+      $$('[data-n]', p).forEach(x => x.onchange = () => { it[x.dataset.n] = Number(x.value); setDirty(); preview(); });
+      $$('[data-sw]', p).forEach(x => x.onchange = () => { it[x.dataset.sw] = x.checked; setDirty(); preview(); });
+      if ($('#sifq')) $('#sifq').onchange = e => { const q = e.target.value; if (!q) delete it.showIf; else { const src = F.items.find(x => x.id === q); it.showIf = { q, eq: (src.options || [])[0] }; } setDirty(); drawList(); drawEditor(); preview(); };
+      if ($('#sifv')) $('#sifv').onchange = e => { it.showIf.eq = e.target.value; setDirty(); drawList(); preview(); };
+      const o = $('#opts'); if (o) o.oninput = () => { it.options = o.value.split('\n').map(s => s.trim()).filter(Boolean); setDirty(); preview(); };
+      $$('[data-fv]', p).forEach(x => x.onchange = () => { const def = it.type === 'contact' ? CONTACT : ADDRESS; const keys = Object.keys(def); const on = new Set((it.fields||[]).map(f=>f.key)); x.checked ? on.add(x.dataset.fv) : on.delete(x.dataset.fv); const old = Object.fromEntries((it.fields||[]).map(f=>[f.key,f])); it.fields = keys.filter(k=>on.has(k)).map(k=>old[k]||({key:k,label:def[k],required:false})); setDirty(); drawEditor(); preview(); });
+      $$('[data-fr]', p).forEach(x => x.onchange = () => { const f = it.fields.find(f=>f.key===x.dataset.fr); if (f) f.required = x.checked; setDirty(); preview(); });
+      if ($('#secin')) {
+        const ss = () => (it.sectionStyle ||= {});
+        const sample = () => { const s = it.sectionStyle || {}; const el = $('#secsample'); if (!el) return; el.textContent = it.section || 'Section label preview'; el.style.cssText = (/^#[0-9a-f]{3,8}$/i.test(s.color || '') ? 'color:' + s.color + ';' : '') + 'font-weight:' + ({ regular: 500, bold: 700, thick: 800 }[s.weight] || 500) + ';' + (s.italic ? 'font-style:italic;' : '') + (s.underline ? 'text-decoration:underline;text-underline-offset:3px;' : '') + (s.caps === false ? 'text-transform:none;letter-spacing:.01em;' : '') + 'font-size:' + ({ s: 11, m: 14, l: 18 }[s.size] || 11) + 'px;' + (it.section ? '' : 'opacity:.5;'); };
+        const changed = (redraw) => { setDirty(); preview(); if (redraw) drawEditor(); else sample(); };
+        sample();
+        $('#secin').addEventListener('input', sample);
+        $('#seccol').oninput = e => { ss().color = e.target.value; changed(); };
+        $('#seccol').onchange = () => drawEditor();
+        $('#secacc').onclick = () => { ss().color = accentOf(); changed(true); };
+        $$('[data-sw8]', p).forEach(b => b.onclick = () => { ss().weight = b.dataset.sw8; changed(true); });
+        $$('[data-sflag]', p).forEach(b => b.onclick = () => { const k = b.dataset.sflag; if (k === 'caps') ss().caps = ss().caps === false; else ss()[k] = !ss()[k]; changed(true); });
+        $$('[data-ssz]', p).forEach(b => b.onclick = () => { ss().size = b.dataset.ssz; changed(true); });
+        const rs = $('#secreset'); if (rs) rs.onclick = () => { delete it.sectionStyle; changed(true); };
+        $('#secall').onclick = () => { const s = it.sectionStyle ? JSON.parse(JSON.stringify(it.sectionStyle)) : null; let n = 0; F.items.forEach(x => { if (x === it) return; if (s) x.sectionStyle = JSON.parse(JSON.stringify(s)); else delete x.sectionStyle; n++; }); setDirty(); preview(); toast('Style copied to every section label. Click Save to keep it.'); };
+      }
+      const mu = $('#murl'); if (mu) mu.oninput = () => { const v = mu.value.trim(); it.media = v ? { type: /youtu|vimeo/.test(v) ? 'video' : 'image', url: v } : undefined; setDirty(); preview(); };
+      const mup = $('#mup'); if (mup) mup.onchange = async () => { const f = mup.files[0]; if (!f) return; toast('Uploading…'); const r = await fetch('/admin/api/media', { method:'POST', headers:{'content-type':f.type}, body:f }); const j = await r.json(); if (!j.ok) return alert(j.error); it.media = { type:'image', url:j.url }; setDirty(); drawEditor(); preview(); };
+      const mrm = $('#mrm'); if (mrm) mrm.onclick = () => { delete it.media; setDirty(); drawList(); drawEditor(); preview(); };
+      const mra = $('#mrmall'); if (mra) mra.onclick = () => { const u = it.media.url; let n = 0; F.items.forEach(x => { if (x.media?.url === u) { delete x.media; n++; } }); setDirty(); drawList(); drawEditor(); preview(); toast('Removed from ' + n + ' questions. Click Save to keep it.'); };
+      const move = d => { const k = F.items.indexOf(it); const j = k + d; if (j < 0 || j >= F.items.length) return; [F.items[k], F.items[j]] = [F.items[j], F.items[k]]; setDirty(); drawList(); preview(); };
+      $('#mvup').onclick = () => move(-1); $('#mvdn').onclick = () => move(1);
+      $('#dupq').onclick = () => { const c = JSON.parse(JSON.stringify(it)); c.id = crypto.randomUUID(); F.items.splice(F.items.indexOf(it)+1, 0, c); sel = c.id; setDirty(); drawList(); drawEditor(); preview(); };
+      $('#delq').onclick = () => { if (!confirm('Delete this question? Answers already collected stay in your responses.')) return; const k = F.items.indexOf(it); F.items.splice(k, 1); sel = (F.items[k] || F.items[k-1] || {}).id; setDirty(); drawList(); drawEditor(); preview(); };
+    }
+    if (tab === 'design') {
+      const t = F.theme ||= {};
+      const lmode = t.logoMode || (t.logo ? 'custom' : 'default');
+      const sw2 = (key, label, val) => `<div class="tog"><div>${label}</div><label class="switch"><input type="checkbox" data-tsw="${key}" ${val ? 'checked' : ''}><i></i></label></div>`;
+      const c = (k, label, def) => `<label><input type="color" data-c="${k}" value="${t[k] || def}"> ${label}</label>`;
+      p.innerHTML = `<h3>Colours</h3><div class="colors">${c('bg','Background','#f7f5f0')}${c('text','Questions','#1a1a1a')}${c('answer','Answers','#5f7468')}${c('button','Buttons','#5f7468')}${c('buttonText','Button text','#ffffff')}</div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-preset="premium">Premium (white)</button><button class="btn sm" data-preset="sos">Cream & sage</button><button class="btn sm" data-preset="trinity">Dark</button><button class="btn sm" data-preset="sand">Sand & black</button></div>
+        ${(() => { const m = {}; F.items.forEach(x => { if (x.media?.url) { const k = x.media.url; (m[k] ||= { type: x.media.type, n: 0 }).n++; } }); const list = Object.entries(m); return list.length ? `<h3>Images in this form</h3>${list.map(([u, v], k) => `<div class="tog" style="gap:10px">${v.type === 'video' ? '<span class="hint" style="margin:0">Video</span>' : `<img src="${esc(u)}" alt="" style="width:64px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none">`}<span class="hint" style="margin:0;flex:1">On ${v.n} question${v.n === 1 ? '' : 's'}</span><button class="btn sm danger" data-rmimg="${k}">Remove everywhere</button></div>`).join('')}` : ''; })()}
+        <h3>Font</h3><select class="inp" id="font">${FONTS.map(f => `<option ${t.font===f?'selected':''}>${f}</option>`).join('')}${FONTS.includes(t.font)||!t.font?'':`<option selected>${esc(t.font)}</option>`}</select>
+        <h3>Logo</h3><div class="seg" style="margin-bottom:12px">${['default','custom','none'].map(k => `<button data-lm="${k}" class="${lmode===k?'on':''}">${{default:'Default',custom:'Custom',none:'None'}[k]}</button>`).join('')}</div>
+        ${lmode === 'custom' ? `<label class="f"><span>Logo image URL</span><input class="inp" id="logo" value="${esc(t.logo || '')}" placeholder="Paste a link or upload"></label><label class="btn sm">Upload logo<input type="file" accept="image/*" id="lup" hidden></label>` : `<div class="hint">${lmode === 'default' ? 'Uses the default logo from Settings.' : 'No logo on this form.'}</div>`}
+        ${t.style === 'premium' ? sw2('brandmark','Show your brand name beside the logo', t.brandmark !== false) : ''}`;
+      $$('[data-c]', p).forEach(x => x.oninput = () => { t[x.dataset.c] = x.value; setDirty(); preview(); });
+      const presets = { premium:{style:'premium',bg:'#FFFFFF',text:'#27272C',answer:'#151B1F',button:'#D2402F',buttonText:'#FFFFFF',font:'DM Sans',headingFont:'Poppins'}, sos:{style:'',bg:'#f7f5f0',text:'#1d1f1e',answer:'#5f7468',button:'#5f7468',buttonText:'#ffffff',font:'DM Sans'}, trinity:{style:'',bg:'#130f1d',text:'#ffffff',answer:'#B5A5FF',button:'#B5A5FF',buttonText:'#130f1d'}, sand:{style:'',bg:'#f1ece2',text:'#000000',answer:'#000000',button:'#000000',buttonText:'#f1ece2',font:'Karla'} };
+      $$('[data-preset]', p).forEach(b => b.onclick = () => { Object.assign(t, presets[b.dataset.preset]); setDirty(); drawEditor(); preview(); });
+      $('#font').onchange = e => { t.font = e.target.value; setDirty(); preview(); };
+      { const urls = [...new Set(F.items.filter(x => x.media?.url).map(x => x.media.url))];
+        $$('[data-rmimg]', p).forEach(b => b.onclick = () => { const u = urls[Number(b.dataset.rmimg)]; let n = 0; F.items.forEach(x => { if (x.media?.url === u) { delete x.media; n++; } }); setDirty(); drawList(); drawEditor(); preview(); toast('Removed from ' + n + ' question' + (n === 1 ? '' : 's') + '. Click Save to keep it.'); }); }
+      $$('[data-lm]', p).forEach(b => b.onclick = () => { t.logoMode = b.dataset.lm; setDirty(); drawEditor(); preview(); });
+      $$('[data-tsw]', p).forEach(x => x.onchange = () => { t[x.dataset.tsw] = x.checked; setDirty(); preview(); });
+      if ($('#logo')) $('#logo').oninput = e => { t.logo = e.target.value.trim(); setDirty(); preview(); };
+      if ($('#lup')) $('#lup').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = await fetch('/admin/api/media', { method:'POST', headers:{'content-type':f.type}, body:f }); const j = await r.json(); t.logo = j.url; setDirty(); drawEditor(); preview(); };
+    }
+    if (tab === 'settings') {
+      const s = F.settings ||= {};
+      p.innerHTML = `<label class="f"><span>Form name</span><input class="inp" id="fname" value="${esc(F.name)}"></label><label class="f"><span>Folder</span><input class="inp" id="ffold" value="${esc(F.folder||'')}" placeholder="e.g. Clients"></label>
+        <label class="f"><span>Link</span><div style="display:flex;align-items:center;gap:4px"><span class="hint" style="margin:0;white-space:nowrap">/f/</span><input class="inp" id="fslug" value="${esc(F.slug)}"></div></label><div class="hint" style="margin-top:-8px;margin-bottom:10px">Changing this breaks links you've already sent.</div>
+        <h3>Publishing</h3>${sw('live','Live',F.status !== 'draft', 'Drafts only open for you while logged in')}${sw('closed','Closed for responses',F.closed)}
+        <label class="f" id="cmw" style="display:${F.closed?'block':'none'}"><span>Closed message</span><input class="inp" id="cmsg" value="${esc(F.closedMessage||'')}" placeholder="This form is no longer accepting responses."></label>
+        <h3>Voting and privacy</h3>${sw('anonymous','Anonymous responses',s.anonymous,'No names linked, no device or location saved, and responses never join anyone\'s People profile')}${sw('oneEach','One response per device',s.oneEach,'After submitting, the same phone or browser sees "You\'ve already voted"')}
+        <label class="f"><span>Close automatically at (your local time, leave blank to stay open)</span><input class="inp" type="datetime-local" id="closeat" value="${s.closesAt ? new Date(s.closesAt - new Date(s.closesAt).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''}"></label>
+        <h3>Layout</h3>${sw('onepage','All questions on one page',s.layout === 'page','Instead of one question at a time. Follow-up questions still appear when their answer is picked')}
+        <div id="pgopts" style="display:${s.layout === 'page' ? 'block' : 'none'}"><label class="f"><span>Page heading (optional)</span><input class="inp" id="ptitle" value="${esc(s.pageTitle || '')}"></label>
+        <label class="f"><span>Header image (optional)</span>${s.hero ? `<img src="${esc(s.hero)}" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">` : ''}<div class="row"><label class="btn sm">${s.hero ? 'Replace image' : 'Upload image'}<input type="file" accept="image/*" id="heroup" hidden></label>${s.hero ? '<button class="btn sm ghost danger" id="herorm">Remove</button>' : ''}</div></label>
+        <label class="f"><span>Video under the heading (YouTube or Vimeo link, optional)</span><input class="inp" id="hvid" value="${esc(s.heroVideo || '')}" placeholder="https://www.youtube.com/watch?v=..."></label>
+        ${sw('hvhalf','Show that video at half size',s.heroVideoSize === 'half')}
+        <label class="f"><span>Video at the bottom of the page (optional)</span><input class="inp" id="bvid" value="${esc(s.bottomVideo || '')}" placeholder="https://www.youtube.com/watch?v=..."></label>
+        <label class="f"><span>Heading above the bottom video (optional)</span><input class="inp" id="bvidt" value="${esc(s.bottomVideoTitle || '')}"></label></div>
+        <h3>Behaviour</h3>${sw('skipWelcome','Skip the welcome screen',s.skipWelcome)}${sw('showTime','Show "Takes X minutes"',s.showTime!==false)}${sw('letters','Show answer letters (A, B, C)',s.letters!==false)}${sw('progress','Show progress (count, bar and milestone messages)',s.progress!==false)}${sw('partials','Save partial responses',s.partials!==false,'Answers save as people go, so you still see them if they stop before submitting')}
+        <h3>Link preview</h3><div class="hint" style="margin-bottom:10px">The image people see when this link is shared in WhatsApp, iMessage or email. Blank uses your default card.</div>
+        ${s.ogImage ? `<img src="${esc(s.ogImage)}" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">` : ''}
+        <div class="row"><label class="btn sm">${s.ogImage ? 'Replace image' : 'Upload custom image'}<input type="file" accept="image/*" id="ogup" hidden></label>${s.ogImage ? '<button class="btn sm ghost danger" id="ogrm">Use default</button>' : ''}</div>
+        <h3>Notifications</h3>${sw('notify','Email me every new response',s.notify!==false)}<label class="f"><span>Send to (leave blank for your default)</span><input class="inp" id="nto" value="${esc(s.notifyTo||'')}" placeholder="Default from Settings"></label><div class="hint">Separate several addresses with commas.</div>`;
+      $('#fname').oninput = e => { F.name = e.target.value; setDirty(); drawUrl(); };
+      $('#fslug').onchange = e => { F.slug = e.target.value; setDirty(); };
+      $('#ffold').oninput = e => { F.folder = e.target.value.trim(); setDirty(); };
+      $$('[data-sw]', p).forEach(x => x.onchange = () => { const k = x.dataset.sw; if (k === 'live') F.status = x.checked ? 'published' : 'draft'; else if (k === 'closed') { F.closed = x.checked; $('#cmw').style.display = x.checked ? 'block' : 'none'; } else if (k === 'hvhalf') { s.heroVideoSize = x.checked ? 'half' : 'full'; } else if (k === 'onepage') { s.layout = x.checked ? 'page' : 'steps'; $('#pgopts').style.display = x.checked ? 'block' : 'none'; } else s[k] = x.checked; setDirty(); preview(); });
+      $('#cmsg').oninput = e => { F.closedMessage = e.target.value; setDirty(); };
+      $('#ptitle').oninput = e => { s.pageTitle = e.target.value; setDirty(); preview(); };
+      [['#hvid','heroVideo'],['#bvid','bottomVideo'],['#bvidt','bottomVideoTitle']].forEach(([sel, k]) => { $(sel).onchange = e => { const v = e.target.value.trim(); if (v) s[k] = v; else delete s[k]; setDirty(); preview(); }; });
+      $('#heroup').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('Uploading…'); const r = await fetch('/admin/api/media', { method:'POST', headers:{'content-type':f.type}, body:f }); const j = await r.json(); if (!j.ok) return alert(j.error || 'Upload failed'); s.hero = j.url; setDirty(); drawEditor(); preview(); };
+      if ($('#herorm')) $('#herorm').onclick = () => { delete s.hero; setDirty(); drawEditor(); preview(); };
+      $('#closeat').onchange = e => { const v = e.target.value; if (v) s.closesAt = new Date(v).getTime(); else delete s.closesAt; setDirty(); };
+      $('#nto').oninput = e => { s.notifyTo = e.target.value; setDirty(); };
+      $('#ogup').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('Uploading…'); const r = await fetch('/admin/api/media', { method:'POST', headers:{'content-type':f.type}, body:f }); const j = await r.json(); if (!j.ok) return alert(j.error); s.ogImage = j.url; setDirty(); drawEditor(); };
+      if ($('#ogrm')) $('#ogrm').onclick = () => { delete s.ogImage; setDirty(); drawEditor(); };
+    }
+  }
+  function drawListLabel(){ const el = $(`.qitem[data-id="${sel}"] .tx`); if (el) el.textContent = strip(cur().title) || TYPES[cur().type].label; }
+  drawUrl(); drawList(); drawEditor(); preview(true);
+}
+
+// ---------- responses ----------
+// time to complete: "45 sec", "6 min 20 sec", "1 hr 12 min"
+const fmtDur = ms => { const s = Math.round(ms / 1000); if (s < 60) return s + ' sec'; const m = Math.floor(s / 60), r = s % 60; if (m < 60) return m + ' min' + (r && m < 10 ? ' ' + r + ' sec' : ''); const h = Math.floor(m / 60); return h + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
+// average and median of finished responses; anything over 3 hours is someone who left the tab open, so it's left out
+function durStats(list){ const d = list.filter(r => !r.d && !r.p && r.dur && r.dur <= 3 * 3600e3).map(r => r.dur).sort((a, b) => a - b); if (!d.length) return null; return { n: d.length, avg: d.reduce((a, b) => a + b, 0) / d.length, med: d[Math.floor(d.length / 2)], fast: d[0], slow: d[d.length - 1], skipped: list.filter(r => !r.d && !r.p && r.dur > 3 * 3600e3).length }; }
+// a response as clean plain text (question, then answer), ready to paste into AI
+function responseText(form, s){
+  const qs = form.items.filter(i => !['welcome','end','redirect'].includes(i.type));
+  const shownQ = it => !it.showIf || !it.showIf.q || (() => { const a = s.answers[it.showIf.q]; return Array.isArray(a) ? a.includes(it.showIf.eq) : a === it.showIf.eq; })();
+  const plain = h => String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/[ \t]+/g, ' ').trim();
+  const who = [s.who?.name, s.who?.email, s.who?.phone].filter(Boolean).join(' · ');
+  const lines = ['FORM: ' + plain(form.name), 'RESPONDENT: ' + (who || 'Anonymous'), 'SUBMITTED: ' + fmtDate(s.createdAt) + (s.partial ? ' (PARTIAL, unfinished)' : ''), ''];
+  let n = 0, sec = '';
+  for (const it of qs) {
+    if (!shownQ(it)) continue;
+    if (it.section && it.section.trim() && it.section.trim() !== sec) { sec = it.section.trim(); lines.push('## ' + sec.toUpperCase(), ''); }
+    if (it.type === 'statement') continue;
+    n++;
+    const a = fmtAnswer(it, s.answers[it.id]);
+    lines.push(n + '. ' + plain(it.title), a ? a.trim() : '(no answer)', '');
+  }
+  for (const x of s.extra || []) { if (!x || !x.a) continue; n++; lines.push(n + '. ' + plain(x.q), String(x.a).trim(), ''); }
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+async function copyText(t, label){ try { await navigator.clipboard.writeText(t); } catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } toast(label || 'Copied'); }
+async function viewResponses(id, mode, openKey){
+  const [{ form }, { responses }] = await Promise.all([api('/admin/api/forms/' + id), api('/admin/api/forms/' + id + '/responses')]);
+  let showDel = false, rq = '', rhits = null; // rq: search text, rhits: matching keys -> snippets
+  const qs = form.items.filter(i => !['welcome','statement','end','redirect'].includes(i.type));
+  app.innerHTML = topbar('forms') + `<div class="subbar"><a class="btn sm ghost" href="#/">←</a><h2>${esc(form.name)}</h2><div class="seg"><button data-m="responses" class="${mode==='responses'?'on':''}">Responses</button><button data-m="summary" class="${mode==='summary'?'on':''}">Summary</button></div><a class="btn sm" href="#/forms/${id}/edit">Edit form</a><button class="btn sm" id="cl">Copy link</button><a class="btn sm" href="/admin/api/forms/${id}/csv">CSV</a></div><div id="body"></div>`;
+  $$('[data-m]').forEach(b => b.onclick = () => location.hash = '#/forms/' + id + '/' + b.dataset.m);
+  $('#cl').onclick = () => copy(ORIGIN + '/f/' + form.slug);
+  if (mode === 'summary') return drawSummary();
+
+  const body = $('#body');
+  function drawList(){
+    let list = responses.filter(r => !!r.d === showDel);
+    if (rq.trim().length >= 2 && rhits) list = list.filter(r => rhits.map.has(r.key));
+    const delCount = responses.filter(r => r.d).length;
+    body.innerHTML = `<div class="resp ${openKey?'detail':''}"><div class="resp-list"><div style="padding:10px 12px;border-bottom:1px solid var(--line)"><input class="inp" id="rq" placeholder="Search every answer in this form" value="${esc(rq)}" style="padding:8px 11px;font-size:13px"></div>${(() => { const st = durStats(responses); return st ? `<div class="tstat" title="From opening the form to pressing submit. ${st.n} finished responses${st.skipped ? '; ' + st.skipped + ' left out because the form was left open for 3+ hours' : ''}."><span>⏱ Avg completion <b>${fmtDur(st.avg)}</b></span><span>Median ${fmtDur(st.med)}</span><span>Fastest ${fmtDur(st.fast)}</span><span>from ${st.n} response${st.n === 1 ? '' : 's'}</span></div>` : ''; })()}<div style="padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px"><span>${list.length} ${showDel ? 'in recycle bin' : (list.length===1?'response':'responses')}${rq.trim().length >= 2 ? (rhits ? ' match' + (list.length === 1 ? 'es' : '') : ' · searching…') : ''}</span>${list.length && !showDel ? `<button class="btn sm ghost" id="cpyall" title="Copy every response in this list as plain text">Copy all</button>` : ''}${delCount || showDel ? `<button class="btn sm ghost" id="tdel">${showDel ? '← Responses' : 'Recycle bin (' + delCount + ')'}</button>` : ''}</div>
+      ${list.map(r => `<div class="ritem ${r.r?'read':''} ${r.key===openKey?'on':''}" data-k="${esc(r.key)}"><span class="dot"></span><div style="flex:1;min-width:0"><div class="nm">${esc(r.n || r.e || 'Anonymous')}</div><div class="dt">${fmtDate(r.t)}${r.dur ? ' · ⏱ ' + fmtDur(r.dur) + (r.dur > 3 * 3600e3 ? ' (left open)' : '') : ''}${r.p ? ' · <b style="color:var(--accent)">Partial</b>' : ''}${r.n && r.e ? ' · ' + esc(r.e) : ''}</div>${rhits && rhits.map.get(r.key) ? rhits.map.get(r.key).map(h => `<div class="sht" style="font-size:12.5px;color:var(--muted);margin-top:4px">${hlTerms(h.text, rhits.terms)}</div>`).join('') : ''}</div></div>`).join('') || `<div class="empty">${rq.trim().length >= 2 ? (rhits ? 'No answers contain that.' : 'Searching…') : 'No responses yet.'}</div>`}</div><div class="resp-detail" id="rd"><div class="empty">Select a response.</div></div></div>`;
+    $$('.ritem').forEach(el => el.onclick = () => { history.replaceState(null, '', '#/forms/' + id + '/responses/' + encodeURIComponent(el.dataset.k)); openKey = el.dataset.k; route.last = location.hash; $$('.ritem.on').forEach(x=>x.classList.remove('on')); el.classList.add('on'); $('.resp').classList.add('detail'); openResp(el.dataset.k); });
+    const t = $('#tdel'); if (t) t.onclick = () => { showDel = !showDel; drawList(); };
+    const ca = $('#cpyall'); if (ca) ca.onclick = async () => {
+      ca.disabled = true; ca.textContent = 'Copying…';
+      const subs = []; for (let i = 0; i < list.length; i += 10) subs.push(...await Promise.all(list.slice(i, i + 10).map(r => api('/admin/api/responses/' + encodeURIComponent(r.key)).then(x => x.response))));
+      await copyText(subs.map((x, i) => '===== RESPONSE ' + (i + 1) + ' of ' + subs.length + ' =====\n' + responseText(form, x)).join('\n'), subs.length + ' responses copied');
+      ca.disabled = false; ca.textContent = 'Copy all';
+    };
+    const rqi = $('#rq'); rqi.oninput = () => {
+      rq = rqi.value; rhits = null; const pos = rqi.selectionStart; clearTimeout(drawList.st);
+      const redraw = () => { drawList(); const n = $('#rq'); n.focus(); n.setSelectionRange(pos, pos); };
+      if (rq.trim().length < 2) return redraw();
+      const q0 = rq; redraw();
+      drawList.st = setTimeout(async () => { const r = await api('/admin/api/search?form=' + encodeURIComponent(id) + '&q=' + encodeURIComponent(q0)); if (rq !== q0) return; rhits = { terms: r.terms, map: new Map(r.results.map(x => [x.key, x.hits])) }; redraw(); }, 250);
+    };
+    if (openKey) openResp(openKey);
+  }
+  async function openResp(key){
+    const rd = $('#rd'); rd.innerHTML = '<div class="empty">Loading…</div>';
+    const { response: s } = await api('/admin/api/responses/' + encodeURIComponent(key));
+    const meta = responses.find(r => r.key === key);
+    if (!s.read) { api('/admin/api/responses/' + encodeURIComponent(key) + '/read', { method:'POST' }); if (meta) meta.r = true; $(`.ritem[data-k="${CSS.escape(key)}"]`)?.classList.add('read'); }
+    const ans = (it) => { const a = s.answers[it.id]; if (a == null || a === '' || (Array.isArray(a) && !a.length)) return '<div class="a none">No answer</div>';
+      if (typeof a === 'string' || typeof a === 'number') return '<div class="a">' + (/^https?:\/\//.test(String(a)) ? String(a).split(/[\s,]+/).map(u => `<a href="${esc(u)}" target="_blank">${esc(u.split('/').pop())}</a>`).join('<br>') : esc(a)) + '</div>';
+      if (it.type === 'file') return '<div class="a">' + a.map(f => `<a href="/admin/file/${f.id}" target="_blank">📎 ${esc(f.name)}</a>`).join('<br>') + '</div>';
+      if (it.type === 'contact' || it.type === 'address') return '<div class="a">' + (it.fields||[]).filter(f=>a[f.key]).map(f => `<span style="color:var(--muted)">${esc(f.label)}:</span> ${esc(a[f.key])}`).join('\n') + '</div>';
+      return '<div class="a">' + esc(Array.isArray(a) ? a.join(', ') : a) + '</div>'; };
+    const dur = s.startedAt ? Math.round((s.createdAt - s.startedAt) / 60000) : null;
+    rd.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:16px"><div><div style="font-size:20px;font-weight:600">${esc(s.who?.name || s.who?.email || 'Anonymous')}</div>${!s.partial && s.startedAt && s.createdAt > s.startedAt ? `<div class="tchip" title="From opening the form to pressing submit">⏱ Completed in ${fmtDur(s.createdAt - s.startedAt)}${(() => { const st = durStats(responses); return st && st.n > 1 ? ` <span style="font-weight:400;color:var(--muted)">· form average ${fmtDur(st.avg)}</span>` : ''; })()}</div>` : ''}<div class="hint">${s.partial ? `<b style="color:var(--accent)">Partial response</b>${s.progress?.of ? ' (stopped at step ' + (s.progress.step + 1) + ' of ' + s.progress.of + ')' : ''}${s.updatedAt ? ', last active ' + fmtDate(s.updatedAt) : ''} · ` : ''}${s.meta?.importedFrom ? 'Imported from ' + esc(s.meta.importedFrom === 'formsuite' ? 'FormSuite' : s.meta.importedFrom === 'typeform' ? 'Typeform' : s.meta.importedFrom) + ' · ' : ''}${fmtDate(s.createdAt)}${s.meta?.city ? ' · ' + esc(s.meta.city) + ', ' + esc(s.meta.country) : ''}${s.notify ? (s.notify.ok ? ' · emailed ✓' : ' · email failed: ' + esc(s.notify.error)) : ''}</div></div>
+      <div class="row">${s.contactId ? `<a class="btn sm" href="#/people/${s.contactId}">View person</a>` : ''}<button class="btn sm ghost" style="display:none" id="back">← List</button><button class="btn sm pri" id="cpy" title="Copies every question and answer as plain text, ready to paste into AI">Copy response</button><button class="btn sm" id="unr">Mark unread</button><button class="btn sm" id="rs">Resend email</button>${s.deleted ? '<button class="btn sm" id="rst">Restore</button>' : '<button class="btn sm danger" id="del">Delete</button>'}</div></div>
+      ${qs.filter(it => !it.showIf || !it.showIf.q || (() => { const a = s.answers[it.showIf.q]; return Array.isArray(a) ? a.includes(it.showIf.eq) : a === it.showIf.eq; })()).map((it,k) => `<div class="qa"><div class="q">${k+1}. ${esc(strip(it.title))}</div>${ans(it)}</div>`).join('')}
+      ${(s.extra||[]).length ? `<div class="qa" style="background:var(--bg)"><div class="q">Other answers (questions not in the current form)</div>${s.extra.map(x => `<div style="margin:8px 0"><div class="hint" style="margin:0 0 2px">${esc(x.q)}</div><div class="a">${esc(x.a)}</div></div>`).join('')}</div>` : ''}
+      ${Object.keys(s.params||{}).length ? `<div class="qa"><div class="q">Link parameters</div><div class="a">${esc(Object.entries(s.params).map(([k,v])=>k+': '+v).join('\n'))}</div></div>` : ''}`;
+    if (rhits && rhits.terms.length) $$('#rd .a').forEach(el => { if (!el.querySelector('a')) el.innerHTML = hlTerms(el.textContent, rhits.terms); });
+    if (matchMedia('(max-width:980px)').matches) { $('#back').style.display = ''; $('#back').onclick = () => { openKey = null; $('.resp').classList.remove('detail'); }; }
+    $('#cpy').onclick = () => copyText(responseText(form, s), 'Response copied. Paste it anywhere.');
+    $('#unr').onclick = async () => { await api('/admin/api/responses/' + encodeURIComponent(key) + '/unread', { method:'POST' }); if (meta) meta.r = false; $(`.ritem[data-k="${CSS.escape(key)}"]`)?.classList.remove('read'); toast('Marked unread'); };
+    $('#rs').onclick = async () => { const r = await api('/admin/api/responses/' + encodeURIComponent(key), { method:'POST', soft:true }); toast(r.ok ? 'Email sent' : 'Email failed: ' + (r.notify?.error || r.error)); };
+    const d = $('#del'); if (d) d.onclick = async () => { await api('/admin/api/responses/' + encodeURIComponent(key) + '/delete', { method:'POST' }); if (meta) meta.d = true; openKey = null; toast('Moved to recycle bin'); drawList(); };
+    const rs = $('#rst'); if (rs) rs.onclick = async () => { await api('/admin/api/responses/' + encodeURIComponent(key) + '/restore', { method:'POST' }); if (meta) meta.d = false; openKey = null; toast('Restored'); drawList(); };
+  }
+  async function drawSummary(){
+    const body = $('#body'); const live = responses.filter(r => !r.d);
+    body.innerHTML = `<div class="wrap"><div class="card empty">Loading ${live.length} responses…</div></div>`;
+    const subs = []; for (let i = 0; i < live.length; i += 10) { const chunk = await Promise.all(live.slice(i, i+10).map(r => api('/admin/api/responses/' + encodeURIComponent(r.key)).then(x => x.response))); subs.push(...chunk); }
+    const cards = qs.map((it, k) => {
+      const vals = subs.map(s => s.answers[it.id]).filter(a => a != null && a !== '' && !(Array.isArray(a) && !a.length));
+      let inner = '';
+      if (['choice','scale','rating'].includes(it.type)) {
+        const counts = {}; vals.forEach(v => (Array.isArray(v) ? v : [v]).forEach(x => counts[x] = (counts[x]||0) + 1));
+        let keys = it.type === 'choice' ? [...(it.options||[]), ...Object.keys(counts).filter(x => !(it.options||[]).includes(x))] : Array.from({length: (it.type==='rating'?it.max:it.max-it.min+1)}, (_,i) => String((it.type==='rating'?1:it.min)+i));
+        const max = Math.max(1, ...Object.values(counts));
+        inner = keys.map(x => `<div class="barrow"><span>${esc(x)}</span><span class="b"><i style="width:${(counts[x]||0)/max*100}%"></i></span><span class="num" style="color:var(--muted)">${counts[x]||0} · ${vals.length ? Math.round((counts[x]||0)/vals.length*100) : 0}%</span></div>`).join('');
+        if (it.type !== 'choice' && vals.length) inner += `<div class="hint">Average ${(vals.reduce((a,b)=>a+Number(b),0)/vals.length).toFixed(1)}</div>`;
+      } else {
+        inner = vals.slice(0, 6).map(v => `<div style="padding:7px 0;border-bottom:1px solid var(--line);white-space:pre-wrap">${esc(typeof v === 'object' ? (Array.isArray(v) ? v.map(x=>x.name||x).join(', ') : Object.values(v).filter(Boolean).join(', ')) : v)}</div>`).join('') + (vals.length > 6 ? `<div class="hint">+ ${vals.length - 6} more in Responses</div>` : '');
+      }
+      return `<div class="sum-card"><div class="q">${k+1}. ${esc(strip(it.title))}</div><div class="hint" style="margin:-6px 0 10px">${vals.length} of ${subs.length} answered</div>${inner || '<div class="hint">No answers yet</div>'}</div>`;
+    }).join('');
+    body.innerHTML = `<div class="wrap" style="max-width:860px">${cards || '<div class="card empty">No questions.</div>'}</div>`;
+  }
+  drawList();
+}
+
+// ---------- people ----------
+const initials = n => (String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase();
+const pretty = p => p.name || p.email || p.phone || 'Unknown';
+let PEOPLE_STATE = { q: '', cat: '' };
+async function viewPeople(){
+  app.innerHTML = topbar('people') + `<div class="wrap"><div class="card empty">Loading people…</div></div>`;
+  let { people } = await api('/admin/api/people');
+  if (!people.length) { await api('/admin/api/people/rebuild', { method:'POST' }); ({ people } = await api('/admin/api/people')); }
+  const folders = [...new Set(people.flatMap(p => p.folders))];
+  const tags = [...new Set(people.flatMap(p => p.tags))].sort();
+  const draw = () => {
+    const q = PEOPLE_STATE.q.toLowerCase(), cat = PEOPLE_STATE.cat;
+    const viaAnswers = PEOPLE_STATE.hits && PEOPLE_STATE.hitsQ === PEOPLE_STATE.q ? new Set(PEOPLE_STATE.hits.results.map(r => r.contactId).filter(Boolean)) : new Set();
+    const list = people.filter(p => (!q || [p.name, p.email, p.phone, p.instagram, ...p.tags].join(' ').toLowerCase().includes(q) || viaAnswers.has(p.id)) && (!cat || p.folders.includes(cat) || p.tags.includes(cat)));
+    const shown = list.slice(0, PEOPLE_STATE.limit || 150);
+    const chip = (v, label, n) => `<button class="chip ${cat === v ? 'on' : ''}" data-cat="${esc(v)}">${esc(label)} <span class="c">${n}</span></button>`;
+    $('#pl').innerHTML = `<div class="chips" style="margin-bottom:14px">${chip('', 'Everyone', people.length)}${folders.map(f => chip(f, f, people.filter(p => p.folders.includes(f)).length)).join('')}${tags.map(t => chip(t, '# ' + t, people.filter(p => p.tags.includes(t)).length)).join('')}</div>
+      <div class="card">${shown.length ? `<table class="list"><thead><tr><th>Person</th><th class="hide-m">Categories</th><th>Forms</th><th class="hide-m">Last active</th></tr></thead><tbody>${shown.map(p => `
+        <tr class="click" data-id="${p.id}"><td><div class="pcell"><span class="av">${esc(initials(pretty(p)))}</span><div style="min-width:0"><div class="nm">${esc(pretty(p))}${p.unread ? ` <span class="badge">${p.unread} new</span>` : ''}</div><div class="sub2">${esc([p.email, p.phone, p.instagram ? '@' + p.instagram : ''].filter(Boolean).join(' · '))}</div></div></div></td>
+        <td class="hide-m">${p.folders.map(f => `<span class="cat">${esc(f)}</span>`).join('')}${p.tags.map(t => `<span class="cat tag">${esc(t)}</span>`).join('')}</td>
+        <td class="num">${p.forms} form${p.forms === 1 ? '' : 's'}${p.partial ? `<div class="hint" style="margin:0">+${p.partial} partial</div>` : ''}</td>
+        <td class="hide-m" style="color:var(--muted)">${ago(p.last_seen)}</td></tr>`).join('')}</tbody></table>${list.length > shown.length ? `<div style="padding:12px;text-align:center"><button class="btn sm" id="more">Show more (${list.length - shown.length})</button></div>` : ''}` : '<div class="empty">No one matches.</div>'}</div>`;
+    if (q.trim().length >= 2 && PEOPLE_STATE.hits && PEOPLE_STATE.hitsQ === PEOPLE_STATE.q) { const R = PEOPLE_STATE.hits; $('#pl').insertAdjacentHTML('beforeend', `<div class="sres"><h3>Found in ${R.results.length}${R.results.length === 100 ? '+' : ''} answer${R.results.length === 1 ? '' : 's'}</h3>${R.results.length ? `<div class="card" style="padding:0">${searchHits(R.results, R.terms)}</div>` : '<div class="hint">No answers contain that.</div>'}</div>`); }
+    $$('#pl tr.click').forEach(tr => tr.onclick = () => location.hash = '#/people/' + tr.dataset.id);
+    $$('#pl [data-cat]').forEach(b => b.onclick = () => { PEOPLE_STATE.cat = b.dataset.cat; PEOPLE_STATE.limit = 0; draw(); });
+    const mo = $('#more'); if (mo) mo.onclick = () => { PEOPLE_STATE.limit = (PEOPLE_STATE.limit || 150) + 300; draw(); };
+  };
+  const multi = people.filter(p => p.forms > 1).length;
+  app.innerHTML = topbar('people') + `<div class="wrap" style="max-width:1240px">
+    <div class="board-head"><div><h1>People</h1><p class="sub" style="margin:0">${people.length} people · ${multi} have filled in more than one form. Matched by email, then phone, then name.</p></div>
+    <div class="board-tools"><input class="inp" id="pq" placeholder="Search names, tags or anything they wrote" value="${esc(PEOPLE_STATE.q)}"><button class="btn sm ghost" id="rebuild" title="Re-match every response to a person">Re-match</button></div></div>
+    <div id="pl"></div></div>`;
+  const searchAnswers = () => { clearTimeout(PEOPLE_STATE.st); const q0 = PEOPLE_STATE.q; if (q0.trim().length < 2) return; PEOPLE_STATE.st = setTimeout(async () => { const r = await api('/admin/api/search?q=' + encodeURIComponent(q0)); if (PEOPLE_STATE.q !== q0) return; PEOPLE_STATE.hits = r; PEOPLE_STATE.hitsQ = q0; draw(); }, 250); };
+  $('#pq').oninput = e => { PEOPLE_STATE.q = e.target.value; PEOPLE_STATE.limit = 0; draw(); searchAnswers(); };
+  if (PEOPLE_STATE.q) searchAnswers();
+  $('#rebuild').onclick = async () => { toast('Re-matching…'); const r = await api('/admin/api/people/rebuild', { method:'POST' }); toast(r.people + ' people across ' + r.linked + ' responses'); viewPeople(); };
+  draw();
+}
+
+function fmtAnswer(it, a){
+  if (a == null || a === '' || (Array.isArray(a) && !a.length)) return '';
+  if (typeof a === 'string' || typeof a === 'number') return String(a);
+  if (it && (it.type === 'contact' || it.type === 'address')) return (it.fields || []).filter(f => a[f.key]).map(f => f.label + ': ' + a[f.key]).join('\n');
+  if (it && it.type === 'file') return a.map(x => x.name || x).join(', ');
+  if (Array.isArray(a)) return a.join(', ');
+  return Object.values(a).filter(Boolean).join(', ');
+}
+
+async function viewPerson(id){
+  app.innerHTML = topbar('people') + `<div class="wrap"><div class="card empty">Loading…</div></div>`;
+  const { person: P, responses, forms, dupes } = await api('/admin/api/people/' + id);
+  const done = responses.filter(r => !r.partial), partial = responses.filter(r => r.partial);
+  const cats = [...new Set(responses.map(r => r.folder).filter(Boolean))];
+  // key details: latest short answers across all forms, one per question
+  const idQ = /(\bname\b|e-?mail|phone|mobile|whatsapp|instagram)/i;
+  const seen = new Set(), facts = [], words = [];
+  for (const r of responses) {
+    const f = forms[r.formId]; if (!f) continue;
+    const longs = [];
+    for (const it of f.items) {
+      const v = fmtAnswer(it, r.answers[it.id]); if (!v) continue;
+      if (['long', 'file', 'contact', 'address'].includes(it.type) || v.length > 90) { longs.push({ q: it.title, a: v, file: it.type === 'file' }); continue; }
+      if (idQ.test(it.title)) continue;
+      const k = it.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if (seen.has(k)) continue; seen.add(k);
+      facts.push({ q: it.title, a: v, form: f.name, partial: r.partial, t: r.t });
+    }
+    for (const x of r.extra || []) longs.push({ q: x.q, a: x.a });
+    if (longs.length) words.push({ r, f, longs });
+  }
+  const fullName = pretty(P);
+  app.innerHTML = topbar('people') + `<div class="wrap" style="max-width:1240px">
+    <a href="#/people" class="hint" style="text-decoration:none">← People</a>
+    <div class="ph-head" style="margin-top:10px"><span class="av lg">${esc(initials(fullName))}</span><div style="flex:1;min-width:240px">
+      <h1 id="pname" title="Click to rename">${esc(fullName)}</h1>
+      <div class="ph-meta">${P.email ? `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>` : ''}${P.phone ? `<a href="tel:${esc(P.phone)}">${esc(P.phone)}</a>` : ''}${P.instagram ? `<a href="https://instagram.com/${encodeURIComponent(P.instagram)}" target="_blank">@${esc(P.instagram)}</a>` : ''}<span>First seen ${fmtDate(P.first_seen)}</span><span>Last active ${ago(P.last_seen)}</span></div></div>
+      <button class="btn sm" id="merge">Merge with…</button></div>
+    ${dupes.length ? `<div class="dupe">Possibly the same person: ${dupes.map(d => `<b>${esc(d.name)}</b> <span class="hint" style="margin:0">${esc(d.email || d.phone || '')}</span> <button class="btn sm" data-merge="${d.id}">Merge</button>`).join(' ')}</div>` : ''}
+    <div class="tiles ptiles" style="grid-template-columns:repeat(4,1fr);max-width:640px;margin-bottom:16px"><div class="tile"><div class="v">${new Set(done.map(r => r.formId)).size}</div><div class="k">Forms</div></div><div class="tile"><div class="v">${done.length}</div><div class="k">Responses</div></div><div class="tile"><div class="v">${partial.length}</div><div class="k">Partial</div></div><div class="tile"><div class="v">${cats.length}</div><div class="k">Categories</div></div></div>
+    <div class="pgrid"><div>
+      ${facts.length ? `<div class="pbox"><h3>At a glance</h3><div class="facts2">${facts.map(x => `<div class="fact2"><div class="q">${esc(x.q)}</div><div class="a">${esc(x.a)}</div><div class="f">${esc(x.form)}${x.partial ? ' · partial' : ''}</div></div>`).join('')}</div></div>` : ''}
+      ${words.length ? `<div class="pbox words"><h3>In their words</h3>${words.map((w, k) => `<details ${k === 0 ? 'open' : ''}><summary><span>${esc(w.f.name)}${w.r.partial ? ' <span class="cat" style="color:var(--accent)">Partial</span>' : ''}</span><span class="tm">${fmtDate(w.r.t)}</span></summary>${w.longs.map(x => `<div class="qa2"><div class="q">${esc(x.q)}</div><div class="a">${esc(x.a)}</div></div>`).join('')}</details>`).join('')}</div>` : ''}
+    </div><div>
+      <div class="pbox"><h3>Categories and tags</h3><div class="tagin" id="tags">${cats.map(c => `<span class="cat">${esc(c)}</span>`).join('')}${P.tags.map(t => `<span class="cat tag">${esc(t)}<button data-rmtag="${esc(t)}" aria-label="Remove">×</button></span>`).join('')}<input id="newtag" placeholder="+ Add tag" list="tagsugg"><datalist id="tagsugg"><option>Lead</option><option>Client</option><option>Student</option><option>Alumni</option><option>Candidate</option></datalist></div><div class="hint" style="margin-top:8px">Categories come from the forms they filled in. Tags are yours.</div></div>
+      <div class="pbox"><h3>Timeline</h3>${responses.some(r => r.match === 'name') ? `<div class="hint" style="margin:-4px 0 8px">${responses.filter(r => r.match === 'name').length} linked by name only. If one isn't theirs, open it and check, or use Merge to fix mix-ups.</div>` : ''}<div class="tl">${responses.map(r => `<a href="#/forms/${r.formId}/responses/${encodeURIComponent(r.key)}"><span class="fn">${esc(r.form || 'Form')}</span>${r.match === 'name' ? '<span class="cat" title="Linked by name only (no email or phone on this form)">by name</span>' : ''}${r.partial ? '<span class="cat" style="color:var(--accent)">Partial</span>' : r.read ? '' : '<span class="badge">new</span>'}<span class="tm">${fmtDate(r.t)}</span></a>`).join('')}</div></div>
+      <div class="pbox"><h3>Notes</h3><textarea class="inp" id="notes" rows="6" placeholder="Anything you want to remember about ${esc(fullName.split(' ')[0])}">${esc(P.notes || '')}</textarea><div class="hint" id="nsaved" style="margin-top:6px">Saves automatically</div></div>
+    </div></div></div>`;
+  const save = async (patch) => { await api('/admin/api/people/' + P.id, { method:'PUT', body: patch }); };
+  let tags = [...P.tags];
+  const nt = $('#newtag');
+  nt.onkeydown = async e => { if (e.key === 'Enter' && nt.value.trim()) { e.preventDefault(); tags = [...new Set([...tags, nt.value.trim()])]; await save({ tags }); viewPerson(P.id); } };
+  $$('[data-rmtag]').forEach(b => b.onclick = async () => { tags = tags.filter(t => t !== b.dataset.rmtag); await save({ tags }); viewPerson(P.id); });
+  let nTimer; $('#notes').oninput = e => { $('#nsaved').textContent = 'Saving…'; clearTimeout(nTimer); nTimer = setTimeout(async () => { await save({ notes: e.target.value }); $('#nsaved').textContent = 'Saved'; }, 700); };
+  const h1 = $('#pname');
+  h1.onclick = () => { if (h1.isContentEditable) return; h1.contentEditable = 'true'; h1.focus(); const r = document.createRange(); r.selectNodeContents(h1); getSelection().removeAllRanges(); getSelection().addRange(r);
+    const fin = async ok => { h1.contentEditable = 'false'; const v = h1.textContent.trim(); if (ok && v && v !== fullName) { await save({ name: v }); toast('Renamed'); } else h1.textContent = fullName; };
+    h1.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); h1.blur(); } if (e.key === 'Escape') { h1.textContent = fullName; h1.blur(); } }; h1.onblur = () => fin(true); };
+  const doMerge = async other => { if (!confirm('Merge these two into one person? All their responses, tags and notes come together.')) return; await api('/admin/api/people/' + P.id + '/merge', { method:'POST', body:{ other } }); toast('Merged'); viewPerson(P.id); };
+  $$('[data-merge]').forEach(b => b.onclick = () => doMerge(b.dataset.merge));
+  $('#merge').onclick = async () => {
+    const { people } = await api('/admin/api/people');
+    const q = prompt('Merge with who? Type part of their name, email or phone.'); if (!q) return;
+    const hits = people.filter(p => p.id !== P.id && [p.name, p.email, p.phone].join(' ').toLowerCase().includes(q.toLowerCase())).slice(0, 8);
+    if (!hits.length) return alert('No one matches "' + q + '".');
+    const pick = hits.length === 1 ? 1 : Number(prompt('Which one?\n\n' + hits.map((h, k) => (k + 1) + '. ' + pretty(h) + (h.email ? ' (' + h.email + ')' : '')).join('\n')));
+    const h = hits[pick - 1]; if (h) doMerge(h.id);
+  };
+}
+
+// ---------- settings ----------
+async function viewSettings(){
+  const { settings, resend } = await api('/admin/api/settings');
+  app.innerHTML = topbar('settings') + `<div class="wrap" style="max-width:640px"><h1>Settings</h1><p class="sub">Response emails, default logo, link preview and your login.</p>
+    <div class="card" style="padding:22px;margin-bottom:16px"><h3 style="margin:0 0 14px">Email notifications</h3>
+      <label class="f"><span>Send new responses to</span><input class="inp" id="nto" value="${esc(settings.notifyTo)}"></label>
+      <label class="f"><span>Send from</span><input class="inp" id="mfrom" value="${esc(settings.mailFrom)}"></label><div class="hint" style="margin-top:-6px;margin-bottom:12px">The domain must be verified in Resend. Email connection: ${resend ? '✓ connected' : '✗ Resend key missing'}</div>
+      <div class="row"><button class="btn pri" id="sv">Save</button><button class="btn" id="te">Send a test email</button></div></div>
+    <div class="card" style="padding:22px;margin-bottom:16px"><h3 style="margin:0 0 6px">Default logo</h3><div class="hint" style="margin-bottom:14px">Shows top left on every form set to "Default". Change it per form in the builder under Design.</div>
+      <div class="row" style="align-items:center">${settings.logo ? `<img src="${esc(settings.logo)}" style="height:64px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff">` : '<span class="hint">No default logo yet</span>'}<label class="btn sm">Upload new logo<input type="file" accept="image/*" id="dlup" hidden></label>${settings.logo ? '<button class="btn sm ghost danger" id="dlrm">Remove</button>' : ''}</div></div>
+    <div class="card" style="padding:22px;margin-bottom:16px"><h3 style="margin:0 0 6px">Default link preview</h3><div class="hint" style="margin-bottom:14px">Shown when a form link is shared, on every form without its own image. Best size 1200 × 630.</div>
+      ${settings.ogImage ? `<img src="${esc(settings.ogImage)}" style="width:100%;max-width:420px;border:1px solid var(--line);border-radius:8px;display:block;margin-bottom:10px">` : '<div class="hint" style="margin-bottom:10px">No default card yet</div>'}<label class="btn sm">Upload new card<input type="file" accept="image/*" id="ogdup" hidden></label></div>
+    <div class="card" style="padding:22px"><h3 style="margin:0 0 14px">Change password</h3>
+      <label class="f"><span>Current password</span><input class="inp" type="password" id="cp" autocomplete="current-password"></label>
+      <label class="f"><span>New password (8+ characters)</span><input class="inp" type="password" id="np" autocomplete="new-password"></label>
+      <button class="btn" id="cpw">Update password</button></div></div>`;
+  $('#dlup').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('Uploading…'); const r = await fetch('/admin/api/media', { method:'POST', headers:{'content-type':f.type}, body:f }); const j = await r.json(); if (!j.ok) return alert(j.error); await api('/admin/api/settings', { method:'PUT', body:{ logo: j.url } }); toast('Default logo updated'); viewSettings(); };
+  $('#ogdup').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('Uploading…'); const r = await fetch('/admin/api/media', { method:'POST', headers:{'content-type':f.type}, body:f }); const j = await r.json(); if (!j.ok) return alert(j.error); await api('/admin/api/settings', { method:'PUT', body:{ ogImage: j.url } }); toast('Default card updated'); viewSettings(); };
+  if ($('#dlrm')) $('#dlrm').onclick = async () => { await api('/admin/api/settings', { method:'PUT', body:{ logo: '' } }); viewSettings(); };
+  $('#sv').onclick = async () => { await api('/admin/api/settings', { method:'PUT', body:{ notifyTo: $('#nto').value, mailFrom: $('#mfrom').value } }); toast('Saved'); };
+  $('#te').onclick = async () => { const r = await api('/admin/api/test-email', { method:'POST', soft:true }); toast(r.ok ? 'Test email sent to ' + $('#nto').value : 'Failed: ' + r.error); };
+  $('#cpw').onclick = async () => { const r = await api('/admin/api/settings', { method:'PUT', body:{ currentPassword: $('#cp').value, newPassword: $('#np').value }, soft:true }); toast(r.ok ? 'Password updated' : r.error); if (r.ok) { $('#cp').value = ''; $('#np').value = ''; } };
+}
+
+route();
+</script>
+</body>
+</html>
