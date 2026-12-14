@@ -298,6 +298,15 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.45}
 .qa .q{font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:500}
 .qa .a{font-size:15px;white-space:pre-wrap;line-height:1.5;word-break:break-word}
 .qa .a.none{color:#aaa}
+.qa .opts{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.qa .opt{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#a3a3a8}
+.qa .opt .mk{flex:none;width:15px;height:15px;margin-top:2px;border:1.5px solid #d4d4d8;border-radius:50%;display:grid;place-items:center}
+.qa .opts.multi .opt .mk{border-radius:4px}
+.qa .opt.on{color:inherit;font-weight:600}
+.qa .opt.on .mk{background:var(--accent);border-color:var(--accent)}
+.qa .opt.on .mk::after{content:"";width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.qa .opt .oth{font-weight:400;color:var(--muted)}
+.qa .qkind{font-weight:400;color:#a3a3a8}
 .subbar{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);height:64px}
 .subbar h2{font-family:Poppins,'DM Sans',sans-serif;text-transform:uppercase;font-size:16px;margin:0;font-weight:700;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .seg{display:inline-flex;background:var(--bg);border-radius:8px;padding:3px}
@@ -963,7 +972,9 @@ function responseText(form, s){
     if (it.type === 'statement') continue;
     n++;
     const a = fmtAnswer(it, s.answers[it.id]);
-    lines.push(n + '. ' + plain(it.title), a ? a.trim() : '(no answer)', '');
+    if (it.type === 'choice' && (it.options || []).length) lines.push(n + '. ' + plain(it.title) + (it.multi ? ' (pick any)' : ' (pick one)'), 'Options: ' + it.options.map(plain).join(' | ') + (it.other ? ' | Other' : ''), 'Answer: ' + (() => { const v = s.answers[it.id]; const sel = (Array.isArray(v) ? v : (v == null || v === '' ? [] : [v])).map(String); return sel.length ? sel.map(x => it.options.includes(x) ? x : 'Other: ' + x).join(', ') : '(no answer)'; })(), '');
+    else if ((it.type === 'scale' || it.type === 'rating') && a) { const max = it.type === 'rating' ? (it.max || 5) : (it.max ?? 10), min = it.type === 'rating' ? 1 : (it.min ?? 0); lines.push(n + '. ' + plain(it.title), a.trim() + ' out of ' + max + (it.minLabel || it.maxLabel ? ' (' + min + ' = ' + (it.minLabel || '') + ', ' + max + ' = ' + (it.maxLabel || '') + ')' : ''), ''); }
+    else lines.push(n + '. ' + plain(it.title), a ? a.trim() : '(no answer)', '');
   }
   for (const x of s.extra || []) { if (!x || !x.a) continue; n++; lines.push(n + '. ' + plain(x.q), String(x.a).trim(), ''); }
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
@@ -1007,7 +1018,19 @@ async function viewResponses(id, mode, openKey){
     const { response: s } = await api('/admin/api/responses/' + encodeURIComponent(key));
     const meta = responses.find(r => r.key === key);
     if (!s.read) { api('/admin/api/responses/' + encodeURIComponent(key) + '/read', { method:'POST' }); if (meta) meta.r = true; $(`.ritem[data-k="${CSS.escape(key)}"]`)?.classList.add('read'); }
-    const ans = (it) => { const a = s.answers[it.id]; if (a == null || a === '' || (Array.isArray(a) && !a.length)) return '<div class="a none">No answer</div>';
+    const ans = (it) => { const a = s.answers[it.id];
+      if (it.type === 'choice' && (it.options || []).length) {
+        const sel = (Array.isArray(a) ? a : (a == null || a === '' ? [] : [a])).map(String);
+        const others = sel.filter(v => !it.options.includes(v));
+        return `<div class="opts ${it.multi ? 'multi' : ''}">` + it.options.map(o => `<div class="opt ${sel.includes(o) ? 'on' : ''}"><span class="mk"></span><span>${esc(o)}</span></div>`).join('')
+          + (it.other || others.length ? `<div class="opt ${others.length ? 'on' : ''}"><span class="mk"></span><span>Other${others.length ? ': <span class="oth">' + esc(others.join(', ')) + '</span>' : ''}</span></div>` : '')
+          + '</div>' + (sel.length ? '' : '<div class="a none" style="margin-top:6px">No answer</div>');
+      }
+      if ((it.type === 'scale' || it.type === 'rating') && a != null && a !== '') {
+        const max = it.type === 'rating' ? (it.max || 5) : (it.max ?? 10), min = it.type === 'rating' ? 1 : (it.min ?? 0);
+        return `<div class="a">${esc(a)} <span class="qkind">out of ${esc(max)}</span></div>` + (it.minLabel || it.maxLabel ? `<div class="hint" style="margin:2px 0 0">Scale ${esc(min)} to ${esc(max)}${it.minLabel ? ': ' + esc(min) + ' = ' + esc(it.minLabel) : ''}${it.maxLabel ? ', ' + esc(max) + ' = ' + esc(it.maxLabel) : ''}</div>` : '');
+      }
+      if (a == null || a === '' || (Array.isArray(a) && !a.length)) return '<div class="a none">No answer</div>';
       if (typeof a === 'string' || typeof a === 'number') return '<div class="a">' + (/^https?:\/\//.test(String(a)) ? String(a).split(/[\s,]+/).map(u => `<a href="${esc(u)}" target="_blank">${esc(u.split('/').pop())}</a>`).join('<br>') : esc(a)) + '</div>';
       if (it.type === 'file') return '<div class="a">' + a.map(f => `<a href="/admin/file/${f.id}" target="_blank">📎 ${esc(f.name)}</a>`).join('<br>') + '</div>';
       if (it.type === 'contact' || it.type === 'address') return '<div class="a">' + (it.fields||[]).filter(f=>a[f.key]).map(f => `<span style="color:var(--muted)">${esc(f.label)}:</span> ${esc(a[f.key])}`).join('\n') + '</div>';
@@ -1015,7 +1038,7 @@ async function viewResponses(id, mode, openKey){
     const dur = s.startedAt ? Math.round((s.createdAt - s.startedAt) / 60000) : null;
     rd.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:16px"><div><div style="font-size:20px;font-weight:600">${esc(s.who?.name || s.who?.email || 'Anonymous')}</div>${!s.partial && s.startedAt && s.createdAt > s.startedAt ? `<div class="tchip" title="From opening the form to pressing submit">⏱ Completed in ${fmtDur(s.createdAt - s.startedAt)}${(() => { const st = durStats(responses); return st && st.n > 1 ? ` <span style="font-weight:400;color:var(--muted)">· form average ${fmtDur(st.avg)}</span>` : ''; })()}</div>` : ''}<div class="hint">${s.partial ? `<b style="color:var(--accent)">Partial response</b>${s.progress?.of ? ' (stopped at step ' + (s.progress.step + 1) + ' of ' + s.progress.of + ')' : ''}${s.updatedAt ? ', last active ' + fmtDate(s.updatedAt) : ''} · ` : ''}${s.meta?.importedFrom ? 'Imported from ' + esc(s.meta.importedFrom === 'formsuite' ? 'FormSuite' : s.meta.importedFrom === 'typeform' ? 'Typeform' : s.meta.importedFrom) + ' · ' : ''}${fmtDate(s.createdAt)}${s.meta?.city ? ' · ' + esc(s.meta.city) + ', ' + esc(s.meta.country) : ''}${s.notify ? (s.notify.ok ? ' · emailed ✓' : ' · email failed: ' + esc(s.notify.error)) : ''}</div></div>
       <div class="row">${s.contactId ? `<a class="btn sm" href="#/people/${s.contactId}">View person</a>` : ''}<button class="btn sm ghost" style="display:none" id="back">← List</button><button class="btn sm pri" id="cpy" title="Copies every question and answer as plain text, ready to paste into AI">Copy response</button><button class="btn sm" id="unr">Mark unread</button><button class="btn sm" id="rs">Resend email</button>${s.deleted ? '<button class="btn sm" id="rst">Restore</button>' : '<button class="btn sm danger" id="del">Delete</button>'}</div></div>
-      ${qs.filter(it => !it.showIf || !it.showIf.q || (() => { const a = s.answers[it.showIf.q]; return Array.isArray(a) ? a.includes(it.showIf.eq) : a === it.showIf.eq; })()).map((it,k) => `<div class="qa"><div class="q">${k+1}. ${esc(strip(it.title))}</div>${ans(it)}</div>`).join('')}
+      ${qs.filter(it => !it.showIf || !it.showIf.q || (() => { const a = s.answers[it.showIf.q]; return Array.isArray(a) ? a.includes(it.showIf.eq) : a === it.showIf.eq; })()).map((it,k) => `<div class="qa"><div class="q">${k+1}. ${esc(strip(it.title))}${it.type === 'choice' && (it.options||[]).length ? ` <span class="qkind">${it.multi ? '(pick any)' : '(pick one)'}</span>` : ''}</div>${ans(it)}</div>`).join('')}
       ${(s.extra||[]).length ? `<div class="qa" style="background:var(--bg)"><div class="q">Other answers (questions not in the current form)</div>${s.extra.map(x => `<div style="margin:8px 0"><div class="hint" style="margin:0 0 2px">${esc(x.q)}</div><div class="a">${esc(x.a)}</div></div>`).join('')}</div>` : ''}
       ${Object.keys(s.params||{}).length ? `<div class="qa"><div class="q">Link parameters</div><div class="a">${esc(Object.entries(s.params).map(([k,v])=>k+': '+v).join('\n'))}</div></div>` : ''}`;
     if (rhits && rhits.terms.length) $$('#rd .a').forEach(el => { if (!el.querySelector('a')) el.innerHTML = hlTerms(el.textContent, rhits.terms); });
